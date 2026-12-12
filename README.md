@@ -1,0 +1,45 @@
+# archlinux-minimal-dotfiles
+
+Blueprint instalasi dan konfigurasi **Arch Linux minimal** untuk laptop **ASUS VivoBook X415KA**, menggunakan pendekatan **Minimal components, maximum usability** (prinsip 80/20).
+
+Repositori ini berisi **daftar tugas (task list), spesifikasi paket minimal, dan panduan adaptasi konfigurasi** — bukan salinan mentah dotfiles — agar dapat dieksekusi secara bertahap oleh AI agent atau pengguna saat melakukan setup langsung di Arch Linux.
+
+- **Referensi Desain Desktop:** [kurealnum/dotfiles](https://github.com/kurealnum/dotfiles) (diadaptasi dan disederhanakan; tidak dipakai mentah)
+- **Target Skema Boot:** Dual-Boot **Windows + Arch Linux** (UEFI)
+
+---
+
+## Spesifikasi Hardware Teraudit (ASUS VivoBook X415KA)
+
+| Komponen | Hasil Audit Aktual | Driver / Catatan Arch Linux |
+| :--- | :--- | :--- |
+| **Boot Mode** | UEFI, Secure Boot `disabled` | Siap untuk instalasi Arch standar |
+| **CPU** | Intel Celeron N4500 (2 Core / 2 Thread) | Pasang `intel-ucode` |
+| **RAM** | 7.5 GiB (~8 GB DDR4) | Gunakan `zram-generator` (hindari swapfile berat di NVMe) |
+| **GPU** | Intel JasperLake UHD Graphics (`8086:4e55`) | Driver kernel `i915` + `mesa` |
+| **Wi-Fi** | Realtek RTL8821CE (`10ec:c821`) | Driver mainline `rtw88_8821ce` + `linux-firmware` |
+| **Bluetooth** | IMC Networks (`13d3:3557`) | `bluez` + `bluez-utils` (opsional jika dipakai) |
+| **Audio** | Intel Jasper Lake HD Audio (`8086:4dc8`), Codec `ALC897` | Driver `snd_hda_intel` + `pipewire` |
+| **Touchpad** | `ASUE1301:00 04F3:3128 Touchpad` + `Asus WMI hotkeys` | Didukung kernel mainline + `libinput` |
+| **Suspend** | `s2idle [deep]` | Mode **S3 (`deep`)** aktif secara default |
+| **Storage** | Kingston NVMe 238.5 GiB (`nvme0n1`) | Dual-boot: Arch di `nvme0n1p4`, ESP `100M` di `nvme0n1p1` |
+
+---
+
+## Prinsip Setup (80/20)
+
+1. Stabilitas dan responsivitas lebih diutamakan daripada *rice* visual yang berat.
+2. Setiap paket dan service harus punya fungsi yang jelas.
+3. Konsumsi RAM saat idle dibuat serendah mungkin.
+4. Verifikasi setiap tahap sebelum lanjut ke tahap berikutnya.
+5. Gunakan dokumentasi resmi **ArchWiki** sebagai acuan utama.
+
+---
+
+## Struktur Panduan & Task
+
+1. **[TASKS.md](TASKS.md)** — Master checklist berurutan untuk AI agent / eksekusi bertahap.
+2. **[docs/01-hardware-and-partitioning.md](docs/01-hardware-and-partitioning.md)** — Layout partisi dual-boot & strategi ESP `100M`.
+3. **[docs/02-base-installation-tasks.md](docs/02-base-installation-tasks.md)** — Tahap 4 & 5: Base system, kernel, microcode, GRUB, jaringan, audio, power management.
+4. **[docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packages-tasks.md)** — Tahap 6: Paket Xorg + i3 minimal & pemetaan adaptasi dari `kurealnum/dotfiles`.
+5. **[docs/04-customization-and-optimization-tasks.md](docs/04-customization-and-optimization-tasks.md)** — Tahap 7–11: Tema Rose Pine, optimasi service/RAM, pengujian stabilitas.
