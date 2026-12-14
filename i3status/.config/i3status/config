@@ -1,6 +1,7 @@
 # i3status configuration - Catppuccin Mocha
 
 general {
+    output_format = "i3bar"
     colors = true
     color_good = "#a6e3a1"
     color_degraded = "#f9e2af"
