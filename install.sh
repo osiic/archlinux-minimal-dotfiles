@@ -58,7 +58,7 @@ CORE_PACKAGES=(
     # Core & Stow
     git stow base-devel
     # Display server & i3 minimal
-    xorg-server xorg-xinit xorg-xinput mesa
+    xorg-server xorg-xinit xorg-xinput mesa brightnessctl
     i3-wm i3status i3lock dmenu
     # Terminal, shell, editor, monitors
     alacritty starship vim btop fastfetch tmux
@@ -125,6 +125,7 @@ backup_existing_configs() {
         "$HOME/.config/alacritty/fonts.toml"
         "$HOME/.config/alacritty/themes"
         "$HOME/.config/i3"
+        "$HOME/.config/i3status"
         "$HOME/.config/btop"
         "$HOME/.config/fastfetch"
     )
@@ -139,6 +140,12 @@ install_system_configs() {
     if [ -f "$touchpad_src" ]; then
         log "Installing X11 touchpad config to /etc/X11/xorg.conf.d/30-touchpad.conf..."
         run_priv install -Dm644 "$touchpad_src" /etc/X11/xorg.conf.d/30-touchpad.conf
+    fi
+
+    local asus_src="$DOTFILES_DIR/modprobe/etc/modprobe.d/asus_wmi.conf"
+    if [ -d /sys/devices/platform/asus-nb-wmi ] && [ -f "$asus_src" ]; then
+        log "Installing ASUS Fn-Lock config to /etc/modprobe.d/asus_wmi.conf..."
+        run_priv install -Dm644 "$asus_src" /etc/modprobe.d/asus_wmi.conf
     fi
 }
 

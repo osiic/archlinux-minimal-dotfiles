@@ -36,6 +36,7 @@ PACKAGES=(
     "bash"
     "xinit"
     "i3"
+    "i3status"
     "btop"
     "fastfetch"
 )

@@ -85,3 +85,5 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 | `Super + Shift + c` | Reload konfigurasi `i3` | Muat ulang perubahan config ringan |
 | `Super + Shift + r` | Restart `i3` in-place | Terapkan seluruh perubahan config tanpa tutup aplikasi |
 | `Super + Shift + e` | Keluar dari sesi `i3` | Muncul prompt konfirmasi di atas layar |
+| `F1` / `F2` / `F3` (`XF86Audio*`) | Mute / Vol Down / Vol Up | Pakai `wpctl` (`Fn + Esc` untuk toggle Fn-Lock ASUS) |
+| `F4` / `F5` (`XF86MonBrightness*`) | Turunkan / Naikkan kecerahan layar | Pakai `brightnessctl` (`+/- 5%`) |

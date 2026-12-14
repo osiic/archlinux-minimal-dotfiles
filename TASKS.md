@@ -70,7 +70,7 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
 - [ ] **Langkah 4 — Desktop Core (`i3`, input, kecerahan, suara, screenshot, notifikasi, file manager):**
   - [x] Pindahkan & adaptasi `~/.config/i3/config` ke `~/.dotfiles/i3/` (tema **Catppuccin Mocha**, `dmenu` Catppuccin Mocha, `wpctl` audio, tanpa `rofi`) dan sync via `stow`.
   - [ ] Touchpad & keyboard: siapkan `xorg/etc/X11/xorg.conf.d/30-touchpad.conf` (sudah di repo + `install.sh`; tinggal copy ke `/etc/X11/xorg.conf.d/30-touchpad.conf`), `00-keyboard.conf` (`us`, `terminate:ctrl_alt_bksp`) terverifikasi, dan fallback `xinput` di `i3/config` sudah dihapus.
-  - [ ] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*`) & suara (`i3status` / indikator volume).
+  - [ ] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*` di `i3/config` + `modprobe/etc/modprobe.d/asus_wmi.conf` `fnlock_default=N` sudah disiapkan; tinggal install `brightnessctl` & copy `asus_wmi.conf`) & suara (`i3status` + `wpctl` sudah dikonfigurasi).
   - [ ] Screenshot (`maim` + `xclip` + keybind `Print`) & notifikasi (`dunst` + `libnotify` tema **Catppuccin Mocha**).
   - [ ] File manager (`thunar`) & config aman untuk Microsoft Edge / Antigravity (hanya flags/settings non-sensitif).
 - [x] **Langkah 5 — Editor & Monitor (`vim`, `btop`, `fastfetch`):**
