@@ -15,7 +15,7 @@ if [ "$mode" = "menu" ]; then
         "2. Area -> File + Clipboard" \
         "3. Layar Penuh -> Clipboard saja" \
         "4. Layar Penuh -> File + Clipboard" \
-        | dmenu -i -l 4 -p "Screenshot:" -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'JetBrainsMono Nerd Font:size=10' || true)
+        | dmenu -i -l 4 -p "Screenshot:" -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'Sans:size=10' || true)
 
     case "$choice" in
         1.*) mode="area-clip" ;;

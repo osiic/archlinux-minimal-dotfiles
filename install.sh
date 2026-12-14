@@ -67,7 +67,7 @@ CORE_PACKAGES=(
     pipewire pipewire-pulse pipewire-alsa wireplumber
     networkmanager zram-generator power-profiles-daemon
     # Fonts
-    ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
+    ttf-jetbrains-mono-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji
 )
 
 AUR_PACKAGES=(

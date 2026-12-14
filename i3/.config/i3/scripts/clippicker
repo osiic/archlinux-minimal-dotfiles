@@ -56,7 +56,7 @@ build_menu() {
     fi
 }
 
-chosen="$(build_menu | dmenu -i -l 15 -p "Clipboard:" -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'JetBrainsMono Nerd Font:size=10' || true)"
+chosen="$(build_menu | dmenu -i -l 15 -p "Clipboard:" -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'Sans:size=10' || true)"
 [ -n "$chosen" ] || exit 0
 
 # Cek apakah pilihan adalah entry gambar
