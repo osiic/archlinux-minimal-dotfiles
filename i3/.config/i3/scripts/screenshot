@@ -11,8 +11,14 @@ file="$out_dir/screenshot-$(date +%Y%m%d-%H%M%S).png"
 
 case "$mode" in
     area)
-        if ! maim -s -u "$file" 2>/dev/null; then
+        # Beri jeda singkat agar X11/i3 melepas keyboard grab dari shortcut sebelum maim -s
+        sleep 0.2
+        err_msg=""
+        if ! err_msg="$(maim -s -u "$file" 2>&1)"; then
             rm -f "$file"
+            if [[ "$err_msg" != *"cancelled"* ]] && [ -n "$err_msg" ] && command -v notify-send >/dev/null 2>&1; then
+                notify-send -u critical -t 4000 "Screenshot Gagal" "$err_msg" >/dev/null 2>&1 || true
+            fi
             exit 0
         fi
         ;;
@@ -26,7 +32,7 @@ case "$mode" in
 esac
 
 if [ -s "$file" ]; then
-    xclip -selection clipboard -t image/png -i "$file"
+    xclip -selection clipboard -t image/png -i "$file" </dev/null >/dev/null 2>&1
     if command -v notify-send >/dev/null 2>&1; then
         notify-send -t 3000 -i "$file" "Screenshot Disimpan" "Disalin ke clipboard & disimpan ke $(basename "$file")" >/dev/null 2>&1 || true
     fi
