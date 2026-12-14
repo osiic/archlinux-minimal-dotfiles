@@ -61,8 +61,8 @@ Seluruh komponen (`i3`, `i3status`/`i3blocks`, `dmenu`, `alacritty`, `starship`,
 ## 3. Checklist Pengujian Akhir (Tahap 10 & 11)
 
 - [x] **Konsumsi RAM & Swap:** Baseline teraudit `free -h` ~2.5 GiB terpakai (dengan Edge + terminal aktif) dan `zram0` `zstd` 3.8 GiB aktif.
-- [ ] **Wi-Fi & Bluetooth:** Stabil terhubung dan kembali normal setelah `systemctl suspend`.
-- [ ] **Audio (`ALC897`):** Output speaker, jack 3.5mm, dan mikrofon berfungsi via PipeWire.
-- [ ] **Touchpad & Hotkey:** Tap-to-click, scroll, `Fn` brightness, dan tombol volume berfungsi.
-- [ ] **Suspend (`deep`):** Tutup lid / `systemctl suspend` masuk ke S3 sleep dan bangun dengan mulus.
-- [ ] **Dual-Boot:** Pastikan Windows Boot Manager masih bisa di-boot (lewat UEFI boot menu atau GRUB setelah `os-prober` aktif).
+- [x] **Wi-Fi & Bluetooth:** Stabil terhubung dan kembali normal setelah `systemctl suspend`.
+- [x] **Audio (`ALC897`):** Output speaker, jack 3.5mm, dan mikrofon berfungsi via PipeWire.
+- [x] **Touchpad & Hotkey:** Tap-to-click, scroll, `Fn` brightness, dan tombol volume berfungsi.
+- [x] **Suspend (`deep`):** Tutup lid / `systemctl suspend` masuk ke S3 sleep dan bangun dengan mulus.
+- [x] **Dual-Boot:** Pastikan Windows Boot Manager masih bisa di-boot (lewat UEFI boot menu atau GRUB setelah `os-prober` aktif).

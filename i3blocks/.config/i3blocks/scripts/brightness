@@ -3,8 +3,8 @@ set -euo pipefail
 
 if command -v brightnessctl >/dev/null 2>&1; then
     case "${BLOCK_BUTTON:-0}" in
-        4) brightnessctl set +5% >/dev/null 2>&1 ;;
-        5) brightnessctl set 5%- >/dev/null 2>&1 ;;
+        4) brightnessctl -c backlight -q set +5% >/dev/null 2>&1 ;;
+        5) brightnessctl -c backlight -q set 5%- >/dev/null 2>&1 ;;
     esac
 fi
 

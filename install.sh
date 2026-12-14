@@ -66,7 +66,7 @@ CORE_PACKAGES=(
     i3-wm i3blocks i3lock dmenu clipmenu maim xclip dunst libnotify
     thunar gvfs gvfs-mtp thunar-volman tumbler bluetui pavucontrol
     # Terminal, shell, editor, monitors
-    alacritty starship vim btop fastfetch tmux
+    alacritty starship vim btop fastfetch
     # Audio, network, bluetooth, power
     pipewire pipewire-pulse pipewire-alsa wireplumber
     networkmanager bluez bluez-utils zram-generator power-profiles-daemon

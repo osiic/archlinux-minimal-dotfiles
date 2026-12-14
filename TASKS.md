@@ -46,7 +46,7 @@ Detail teknis: [docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packa
   - [x] Status bar interaktif: `i3blocks` terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam]`).
   - [x] Utilitas status bar, screenshot, clipboard, & automount terpasang: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`, `maim`, `xclip`, `clipmenu`, `brightnessctl`, `xdg-utils`, `intel-media-driver`.
   - [ ] Paket opsional: `feh` (wallpaper setter, jika nanti dibutuhkan), `neovim` (opsional jika ingin `nvim` selain `vim`).
-- [x] Install aplikasi utama: `alacritty`, `microsoft-edge-stable-bin`, `antigravity-cli` (`agy`), `vim`, `btop`, `fastfetch`, `starship`, `tmux`, `paru`.
+- [x] Install aplikasi utama: `alacritty`, `microsoft-edge-stable-bin`, `antigravity-cli` (`agy`), `vim`, `btop`, `fastfetch`, `starship`, `paru`.
 - [x] Install font: `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`.
 - [x] Konfigurasi `~/.xinitrc` (`exec i3`) & sinkronkan ke `~/.dotfiles/xinit/`.
 - [x] Konfigurasi touchpad `libinput` (`/etc/X11/xorg.conf.d/30-touchpad.conf`) untuk *tap-to-click* & *natural scrolling*.
@@ -81,10 +81,10 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [x] Buat `install.sh` terpadu (general tanpa SSH: paket Arch inti + AUR opsional `paru`, `git submodule update --init --recursive`, backup otomatis, `sync.sh`, enable services). *(Akan terus diperbarui saat paket di Langkah 4 bertambah.)*
 - [x] Evaluasi `picom`: tidak dipasang (berjalan bersih tanpa tearing/artefak).
 - [x] Audit `systemctl --user` (4 unit) dan `systemctl list-unit-files --state=enabled` (11 unit) — bersih tanpa service berat yang tidak perlu.
-- [ ] Uji fungsi hardware penuh (oleh pengguna):
-  - [ ] Wi-Fi (`rtw88_8821ce`) stabil setelah reboot & setelah suspend.
-  - [ ] Audio (`ALC897` via PipeWire) & tombol volume (`F1–F3`) berfungsi penuh setelah reboot.
-  - [ ] Brightness (`F4–F5` / `brightnessctl`) & `asus_wmi fnlock_default=N` setelah reboot.
-  - [ ] Touchpad & keyboard berfungsi penuh setelah restart X / reboot.
-  - [ ] Suspend (`systemctl suspend`, mode `deep`) & resume berjalan normal tanpa freeze.
+- [x] Uji fungsi hardware penuh (oleh pengguna):
+  - [x] Wi-Fi (`rtw88_8821ce`) stabil setelah reboot & setelah suspend.
+  - [x] Audio (`ALC897` via PipeWire) & tombol volume (`F1–F3`) berfungsi penuh setelah reboot.
+  - [x] Brightness (`F4–F5` / `brightnessctl`) & `asus_wmi fnlock_default=N` setelah reboot.
+  - [x] Touchpad & keyboard berfungsi penuh setelah restart X / reboot.
+  - [x] Suspend (`systemctl suspend`, mode `deep`) & resume berjalan normal tanpa freeze.
 - [x] Catat baseline RAM & boot (`free -h`: ~2.5 GiB terpakai dengan Edge + CLI aktif, `zram0` `zstd` 3.8 GiB; `systemd-analyze`: kernel `2.246s` + userspace `4.421s`).

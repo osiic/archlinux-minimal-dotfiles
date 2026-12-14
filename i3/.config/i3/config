@@ -59,8 +59,8 @@ bindsym XF86AudioMicMute     exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_
 
 # Screen brightness via brightnessctl
 set $refresh_brightness pkill -RTMIN+11 i3blocks
-bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl set +5% && $refresh_brightness
-bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%- && $refresh_brightness
+bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl -c backlight -q set +5% && $refresh_brightness
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl -c backlight -q set 5%- && $refresh_brightness
 
 # Floating rules for status-bar popups (btop, nmtui, bluetui, pavucontrol, thunar)
 for_window [class="^floating-tui$"] floating enable, resize set 920 600, move position center
