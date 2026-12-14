@@ -43,8 +43,8 @@ Detail teknis: [docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packa
 
 - [x] Install display server & window manager inti: `xorg-server`, `xorg-xinit`, `xorg-xinput`, `i3-wm`, `i3lock`, `i3status`, `dmenu`, `mesa`.
 - [ ] Install komponen desktop pelengkap yang masih belum terpasang:
-  - [ ] Status bar & session helper: `i3blocks` (jika ingin mengganti `i3status`), `xss-lock`, `dex` *(catatan: `i3/config` sudah memanggil `dex` & `xss-lock`, tapi paketnya belum terpasang)*.
-  - [ ] Utilitas GUI & sistem: `rofi`, `dunst`, `libnotify`, `feh`, `thunar`, `brightnessctl`, `intel-media-driver`.
+  - [ ] Status bar & session helper: `i3blocks` (jika ingin mengganti `i3status`), `xss-lock` (opsional auto-lock saat suspend).
+  - [ ] Utilitas GUI & sistem: `dunst`, `libnotify`, `maim`, `xclip`, `feh`, `thunar`, `brightnessctl`, `intel-media-driver` *(launcher tetap memakai `dmenu`, tanpa `rofi`)*.
 - [x] Install aplikasi yang sudah dipakai saat ini: `alacritty`, `microsoft-edge-stable-bin` (pengganti `firefox`), `vim`, `btop`, `starship`, `tmux`, `paru`.
 - [ ] Install `neovim` *(jika tetap ingin menggunakan `nvim` selain `vim`)*.
 - [x] Install font: `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`.
@@ -67,10 +67,12 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [x] Rapikan `submodules/starship/install.sh` & `README.md` (`osiic/starship`, `--config-only`, fix `.zshrc`/`.bashrc` init).
   - [x] Buat Stow package `bash` (`.bashrc` mengaktifkan `eval "$(starship init bash)"`, `.bash_profile`) dan `xinit` (`.xinitrc` menjalankan `exec i3`), lalu sync via `sync.sh`.
   - [x] Rapikan `~/.bashrc` (aktifkan `eval "$(starship init bash)"`), `~/.xinitrc`, dan biarkan konfigurasi Git user diatur terpisah oleh masing-masing pengguna.
-- [ ] **Langkah 4 — Desktop Core (`i3`, `rofi`, `dunst`, `i3blocks`/`i3status`, touchpad):**
-  - [ ] Adaptasi `~/.config/i3/config` untuk laptop tunggal (rapikan `dex`/`xss-lock`, hapus `xinput` ID hardcoded, ganti `pactl` → `wpctl`, tambah keybind `brightnessctl`, pakai `rofi` jika dipasang).
-  - [ ] Buat `/etc/X11/xorg.conf.d/30-touchpad.conf`.
-  - [ ] Terapkan tema **Catppuccin Mocha** pada `i3`, status bar, `rofi`, `dunst`, dan GTK.
+- [ ] **Langkah 4 — Desktop Core (`i3`, input, kecerahan, suara, screenshot, notifikasi, file manager):**
+  - [x] Pindahkan & adaptasi `~/.config/i3/config` ke `~/.dotfiles/i3/` (tema **Catppuccin Mocha**, `dmenu` Catppuccin Mocha, `wpctl` audio, tanpa `rofi`) dan sync via `stow`.
+  - [ ] Touchpad & keyboard (`/etc/X11/xorg.conf.d/30-touchpad.conf` + rapikan `00-keyboard.conf` jika perlu, lalu hapus fallback `xinput` di `i3/config`).
+  - [ ] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*`) & suara (`i3status` / indikator volume).
+  - [ ] Screenshot (`maim` + `xclip` + keybind `Print`) & notifikasi (`dunst` + `libnotify` tema **Catppuccin Mocha**).
+  - [ ] File manager (`thunar`) & config aman untuk Microsoft Edge / Antigravity (hanya flags/settings non-sensitif).
 - [ ] **Langkah 5 — Editor & Monitor (`vim`, `nvim`, `btop`):**
   - [ ] Konfigurasi `~/.vimrc`, `~/.config/nvim/` (modular/sub-repo jika diinginkan), dan tema **Catppuccin Mocha** untuk `btop`.
 - [ ] **Langkah 6 — Bootstrap Installer Laptop Baru (`install.sh`):**

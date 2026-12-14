@@ -17,8 +17,8 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `i3-wm` | Tiling window manager | **[Sudah]** Terpasang |
 | `i3status` / `i3blocks` | Status bar ringan | `i3status` **[Sudah]**; `i3blocks` **[Belum]** (opsional) |
 | `i3lock` | Screen locker | **[Sudah]** Terpasang |
-| `xss-lock` | Auto-lock saat suspend / idle | **[Belum]** Dipanggil di `i3/config`, perlu dipasang atau dihapus |
-| `dex` | XDG autostart | **[Belum]** Dipanggil di `i3/config`, perlu dipasang atau dihapus |
+| `xss-lock` | Auto-lock saat suspend / idle | **[Belum]** Opsional (saat ini manual lock via `$mod+Shift+x` `i3lock`) |
+| `dex` | XDG autostart | **[Belum]** Opsional (tidak dipakai agar sesi minimal) |
 
 ### B. Aplikasi Inti, Editor, & Utilitas
 | Paket | Fungsi | Status & Catatan |
@@ -29,9 +29,10 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `neovim` (`nvim`) | Text editor modern | **[Belum]** Rencana di-config & di-sync ke dotfiles |
 | `btop` | System resource monitor | **[Sudah]** Terpasang (konfigurasi masih default) |
 | `starship` | Shell prompt cepat & modular | **[Sudah]** Terpasang + ada sub-repo `osiic/starship` (belum aktif di `.bashrc`) |
-| `rofi` | Application launcher & power menu | **[Belum]** Saat ini masih pakai `dmenu` |
+| `dmenu` | Application launcher ringan | **[Sudah]** Dipilih sebagai launcher utama (menggantikan `rofi`) |
 | `dunst` | Notification daemon ringan | **[Belum]** — |
 | `libnotify` | Utilitas `notify-send` untuk `dunst` | **[Belum]** — |
+| `maim` + `xclip` | Screenshot ringan & clipboard | **[Belum]** Alternatif ringan dari `flameshot` |
 | `feh` | Wallpaper setter & image viewer ringan | **[Belum]** — |
 | `thunar` | File manager grafis ringan | **[Belum]** Tambah `gvfs` hanya jika butuh automount USB |
 | `brightnessctl` | Kontrol kecerahan layar laptop | **[Belum]** — |
@@ -54,7 +55,7 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | :--- | :--- | :--- |
 | `kitty` | **Ganti → `alacritty`** | Lebih sederhana dan sesuai rencana kustomisasi |
 | `i3` + `i3blocks` | **Pertahankan & Sederhanakan** | Hapus `xrandr` 3-monitor desktop (`DP-0`, `DP-2`, `DP-4`), hapus `xset s 0 0` |
-| `rofi` | **Pertahankan** | Ringan dan cepat sebagai launcher |
+| `rofi` | **Ganti → `dmenu`** | Sudah terpasang dan lebih minimal sesuai preferensi pengguna |
 | `dunst` | **Pertahankan** | Notifikasi minimal |
 | `feh` | **Pertahankan** | Wallpaper ringan |
 | `picom` | **Opsional (Tunda)** | Jangan dipasang dulu; hanya pasang jika terjadi *screen tearing* di N4500 |

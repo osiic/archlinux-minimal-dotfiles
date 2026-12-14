@@ -34,6 +34,7 @@ stow_submodule "starship" "$HOME/.config"
 PACKAGES=(
     "bash"
     "xinit"
+    "i3"
 )
 
 for pkg in "${PACKAGES[@]}"; do

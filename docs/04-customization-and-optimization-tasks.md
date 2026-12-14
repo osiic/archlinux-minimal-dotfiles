@@ -27,7 +27,7 @@ Hal-hal yang wajib disesuaikan dari referensi `kurealnum/dotfiles`:
 7. Hapus `xinput set-prop 10 304 1` hardcoded setelah `/etc/X11/xorg.conf.d/30-touchpad.conf` aktif.
 
 ### C. Skema Warna Utama: Catppuccin Mocha
-Seluruh komponen (`i3`, `i3status`/`i3blocks`, `alacritty`, `starship`, `rofi`, `dunst`, `btop`, `vim`/`nvim`) diseragamkan memakai **Catppuccin Mocha**:
+Seluruh komponen (`i3`, `i3status`/`i3blocks`, `dmenu`, `alacritty`, `starship`, `dunst`, `btop`, `vim`/`nvim`) diseragamkan memakai **Catppuccin Mocha**:
 - **Base / Mantle / Crust:** `#1e1e2e` / `#181825` / `#11111b`
 - **Surface0 / Surface1 / Overlay0:** `#313244` / `#45475a` / `#6c7086`
 - **Text / Subtext0:** `#cdd6f4` / `#a6adc8`
@@ -36,7 +36,7 @@ Seluruh komponen (`i3`, `i3status`/`i3blocks`, `alacritty`, `starship`, `rofi`, 
 ### D. Arsitektur Modular (`~/.dotfiles` + GNU Stow + Submodules)
 - **General & Tanpa Dependensi SSH:** `~/.dotfiles` memakai URL HTTPS untuk submodules agar bisa di-clone dan dipakai siapa saja tanpa SSH key maupun repo private. (Setup `~/.ssh` pribadi & Git identity tetap dikelola terpisah oleh masing-masing pengguna.)
 - **Submodules (`~/.dotfiles/submodules/`):** `osiic/alacritty`, `osiic/starship` (serta `nvim` jika dipisah ke repo tersendiri), di-symlink dengan `stow` dan filter `--ignore`.
-- **Stow Packages (`~/.dotfiles/<pkg>/`):** `bash`, `xinit`, `i3`, `btop`, `vim`, `nvim`, `rofi`, `dunst`.
+- **Stow Packages (`~/.dotfiles/<pkg>/`):** `bash`, `xinit`, `i3`, `btop`, `vim`, `nvim`, `dunst`.
 
 ---
 
