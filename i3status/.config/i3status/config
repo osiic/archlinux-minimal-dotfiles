@@ -9,13 +9,13 @@ general {
     interval = 5
 }
 
-order += "wireless _first_"
-order += "volume master"
 order += "cpu_usage"
 order += "memory"
 order += "disk /"
-order += "battery all"
+order += "volume master"
+order += "wireless _first_"
 order += "tztime local"
+order += "battery all"
 
 wireless _first_ {
     format_up = "󰖩 %essid (%quality)"
