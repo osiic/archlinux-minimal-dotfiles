@@ -71,8 +71,8 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 | `Super + Shift + x` | Kunci layar (`i3lock`) | Layar Catppuccin Mocha base |
 | `Super + h / j / k / l` | Pindah fokus kiri / bawah / atas / kanan | Bisa juga pakai tombol panah |
 | `Super + Shift + h / j / k / l` | Geser posisi window aktif | Bisa juga pakai `Shift` + panah |
-| `Super + Alt + h` | Split horizontal (kiri ↔ kanan) | Tentukan arah belah untuk window **berikutnya** |
-| `Super + Alt + v` | Split vertical (atas ↕ bawah) | Tentukan arah belah untuk window **berikutnya** |
+| `Super + Ctrl + h` | Split horizontal (kiri ↔ kanan) | Tentukan arah belah untuk window **berikutnya** |
+| `Super + Ctrl + v` | Split vertical (atas ↕ bawah) | Tentukan arah belah untuk window **berikutnya** |
 | `Super + e` | Toggle arah split | Membalik susunan window yang sudah ada (kiri-kanan ↔ atas-bawah) |
 | `Super + s` / `Super + w` | Layout `stacking` / `tabbed` | Mengubah container jadi bertumpuk / tab seperti browser |
 | `Super + f` | Toggle fullscreen | Layar penuh untuk window aktif |
