@@ -25,7 +25,7 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | :--- | :--- | :--- |
 | `alacritty` | Terminal emulator (GPU-accelerated) | **[Sudah]** Terpasang + ada sub-repo `osiic/alacritty` |
 | `microsoft-edge-stable-bin` | Web browser utama (AUR via `paru`) | **[Sudah]** Terpasang (menggantikan `firefox`) |
-| `vim` | Text editor terminal utama | **[Sudah]** Terpasang (konfigurasi `~/.vimrc` belum ada) |
+| `vim` | Text editor terminal utama | **[Sudah]** Terpasang + sub-repo `osiic/vim` |
 | `neovim` (`nvim`) | Text editor modern | **[Belum]** Rencana di-config & di-sync ke dotfiles |
 | `btop` | System resource monitor | **[Sudah]** Terpasang (konfigurasi masih default) |
 | `starship` | Shell prompt cepat & modular | **[Sudah]** Terpasang + ada sub-repo `osiic/starship` (belum aktif di `.bashrc`) |

@@ -21,7 +21,7 @@ stow_submodule() {
         echo "Stowing submodule: $name -> $target"
         mkdir -p "$target"
         stow --dir="$DOTFILES_DIR/submodules" --target="$target" \
-            --ignore='\.git$' --ignore='\.gitignore$' --ignore='README\.md$' --ignore='install\.sh$' \
+            --ignore='\.git$' --ignore='\.gitignore$' --ignore='README\.md$' --ignore='install\.sh$' --ignore='setup\.sh$' \
             --restow "$name"
     fi
 }
@@ -29,6 +29,7 @@ stow_submodule() {
 # 1. Submodule flat (sub-repo standalone)
 stow_submodule "alacritty" "$HOME/.config/alacritty"
 stow_submodule "starship" "$HOME/.config"
+stow_submodule "vim" "$HOME"
 
 # 2. Daftar Stow package standar (ditambahkan bertahap di Langkah 3-5)
 PACKAGES=(

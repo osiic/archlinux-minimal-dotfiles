@@ -4,3 +4,6 @@
 [submodule "submodules/starship"]
 	path = submodules/starship
 	url = https://github.com/osiic/starship.git
+[submodule "submodules/vim"]
+	path = submodules/vim
+	url = https://github.com/osiic/vim.git

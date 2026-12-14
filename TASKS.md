@@ -61,8 +61,8 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [x] Pindahkan repo ke `~/.dotfiles` dan rapikan struktur awal (`sync.sh`, `.gitignore`, dokumentasi **Catppuccin Mocha**).
   - [x] Install GNU Stow (`stow` `2.4.1-1` terpasang).
   - [x] Pisahkan total dari `~/.ssh` agar `~/.dotfiles` bersifat general & bisa di-clone via HTTPS tanpa SSH key.
-- [x] **Langkah 2 — Integrasi Sub-repo (`alacritty` & `starship`):**
-  - [x] Jadikan `osiic/alacritty` dan `osiic/starship` sebagai Git submodules (URL HTTPS publik) di `~/.dotfiles/submodules/` dan symlink via `stow` (`sync.sh`).
+- [x] **Langkah 2 — Integrasi Sub-repo (`alacritty`, `starship`, `vim`):**
+  - [x] Jadikan `osiic/alacritty`, `osiic/starship`, dan `osiic/vim` sebagai Git submodules (URL HTTPS publik) di `~/.dotfiles/submodules/` dan symlink via `stow` (`sync.sh`).
 - [x] **Langkah 3 — Shell & X11 (`bash`, `xinit` + rapikan `starship`):**
   - [x] Rapikan `submodules/starship/install.sh` & `README.md` (`osiic/starship`, `--config-only`, fix `.zshrc`/`.bashrc` init).
   - [x] Buat Stow package `bash` (`.bashrc` mengaktifkan `eval "$(starship init bash)"`, `.bash_profile`) dan `xinit` (`.xinitrc` menjalankan `exec i3`), lalu sync via `sync.sh`.
@@ -73,8 +73,9 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [ ] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*`) & suara (`i3status` / indikator volume).
   - [ ] Screenshot (`maim` + `xclip` + keybind `Print`) & notifikasi (`dunst` + `libnotify` tema **Catppuccin Mocha**).
   - [ ] File manager (`thunar`) & config aman untuk Microsoft Edge / Antigravity (hanya flags/settings non-sensitif).
-- [ ] **Langkah 5 — Editor & Monitor (`vim`, `nvim`, `btop`):**
-  - [ ] Konfigurasi `~/.vimrc`, `~/.config/nvim/` (modular/sub-repo jika diinginkan), dan tema **Catppuccin Mocha** untuk `btop`.
+- [ ] **Langkah 5 — Editor & Monitor (`nvim`, `btop`):**
+  - [x] `vim` (`~/.vimrc`) sudah terpasang & tersinkron via submodule `osiic/vim`.
+  - [ ] Konfigurasi `~/.config/nvim/` (modular/sub-repo jika diinginkan) dan tema **Catppuccin Mocha** untuk `btop`.
 - [ ] **Langkah 6 — Bootstrap Installer Laptop Baru (`install.sh`):**
   - [ ] Buat skrip instalasi terpadu (paket Arch + AUR `paru`, init submodules, `stow`, enable services) untuk mesin baru.
 - [ ] Evaluasi `picom`: **jangan pasang** jika tidak ada *screen tearing* atau artefak visual yang mengganggu.
