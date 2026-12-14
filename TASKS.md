@@ -69,7 +69,7 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [x] Rapikan `~/.bashrc` (aktifkan `eval "$(starship init bash)"`), `~/.xinitrc`, dan biarkan konfigurasi Git user diatur terpisah oleh masing-masing pengguna.
 - [ ] **Langkah 4 — Desktop Core (`i3`, input, kecerahan, suara, screenshot, notifikasi, file manager):**
   - [x] Pindahkan & adaptasi `~/.config/i3/config` ke `~/.dotfiles/i3/` (tema **Catppuccin Mocha**, `dmenu` Catppuccin Mocha, `wpctl` audio, tanpa `rofi`) dan sync via `stow`.
-  - [ ] Touchpad & keyboard (`/etc/X11/xorg.conf.d/30-touchpad.conf` + rapikan `00-keyboard.conf` jika perlu, lalu hapus fallback `xinput` di `i3/config`).
+  - [ ] Touchpad & keyboard: siapkan `xorg/etc/X11/xorg.conf.d/30-touchpad.conf` (sudah di repo + `install.sh`; tinggal copy ke `/etc/X11/xorg.conf.d/30-touchpad.conf`), `00-keyboard.conf` (`us`, `terminate:ctrl_alt_bksp`) terverifikasi, dan fallback `xinput` di `i3/config` sudah dihapus.
   - [ ] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*`) & suara (`i3status` / indikator volume).
   - [ ] Screenshot (`maim` + `xclip` + keybind `Print`) & notifikasi (`dunst` + `libnotify` tema **Catppuccin Mocha**).
   - [ ] File manager (`thunar`) & config aman untuk Microsoft Edge / Antigravity (hanya flags/settings non-sensitif).

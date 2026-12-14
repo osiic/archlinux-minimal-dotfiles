@@ -134,6 +134,14 @@ backup_existing_configs() {
     done
 }
 
+install_system_configs() {
+    local touchpad_src="$DOTFILES_DIR/xorg/etc/X11/xorg.conf.d/30-touchpad.conf"
+    if [ -f "$touchpad_src" ]; then
+        log "Installing X11 touchpad config to /etc/X11/xorg.conf.d/30-touchpad.conf..."
+        run_priv install -Dm644 "$touchpad_src" /etc/X11/xorg.conf.d/30-touchpad.conf
+    fi
+}
+
 enable_services() {
     log "Enabling core system & user services..."
     for svc in NetworkManager power-profiles-daemon; do
@@ -162,6 +170,7 @@ main() {
     bash "$DOTFILES_DIR/sync.sh"
 
     if [ "$SYNC_ONLY" = false ]; then
+        install_system_configs
         enable_services
     fi
 

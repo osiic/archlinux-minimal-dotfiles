@@ -2,6 +2,7 @@
 # Reference: https://i3wm.org/docs/userguide.html
 
 set $mod Mod4
+set $alt Mod1
 
 # Font (JetBrainsMono Nerd Font)
 font pango:JetBrainsMono Nerd Font 9
@@ -48,8 +49,7 @@ client.urgent           $peach     $base    $peach  $overlay0  $peach
 client.placeholder      $overlay0  $base    $text   $overlay0  $overlay0
 client.background       $base
 
-# Touchpad fallback (will be replaced by /etc/X11/xorg.conf.d/30-touchpad.conf)
-exec --no-startup-id xinput set-prop "ASUE1301:00 04F3:3128 Touchpad" "libinput Tapping Enabled" 1
+# Touchpad configured permanently via /etc/X11/xorg.conf.d/30-touchpad.conf
 
 # Audio control via WirePlumber (PipeWire)
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -96,9 +96,9 @@ bindsym $mod+Shift+Down move down
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
-# Split orientation
-bindsym $mod+Alt+h split h
-bindsym $mod+Alt+v split v
+# Split orientation (Super+Alt+h/v)
+bindsym $mod+$alt+h split h
+bindsym $mod+$alt+v split v
 
 # Fullscreen
 bindsym $mod+f fullscreen toggle
