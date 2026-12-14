@@ -43,8 +43,9 @@ Detail teknis: [docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packa
 
 - [x] Install display server & window manager inti: `xorg-server`, `xorg-xinit`, `xorg-xinput`, `i3-wm`, `i3lock`, `i3status`, `dmenu`, `mesa`.
 - [ ] Install komponen desktop pelengkap yang masih belum terpasang:
-  - [x] Status bar interaktif: `i3blocks` sudah terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, wifi, baterai, jam]`).
-  - [ ] Utilitas GUI & sistem tambahan: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `maim`, `xclip`, `feh`, `intel-media-driver`.
+  - [x] Status bar interaktif: `i3blocks` sudah terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam]`).
+  - [x] Utilitas status bar terpasang: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `maim`, `xclip`.
+  - [ ] Paket pelengkap lain: `feh`, `intel-media-driver`.
 - [x] Install aplikasi yang sudah dipakai saat ini: `alacritty`, `microsoft-edge-stable-bin` (pengganti `firefox`), `vim`, `btop`, `starship`, `tmux`, `paru`.
 - [ ] Install `neovim` *(jika tetap ingin menggunakan `nvim` selain `vim`)*.
 - [x] Install font: `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`.

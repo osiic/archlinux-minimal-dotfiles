@@ -3,9 +3,9 @@ set -euo pipefail
 
 if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
     if command -v thunar >/dev/null 2>&1; then
-        setsid -f thunar "$HOME" >/dev/null 2>&1
+        "$(dirname "$0")/toggle-popup" gui "^thunar$" thunar "$HOME"
     else
-        setsid -f alacritty --class floating-tui -e sh -c 'df -h; echo; read -rp "Tekan Enter untuk tutup..." _' >/dev/null 2>&1
+        "$(dirname "$0")/toggle-popup" tui disk sh -c 'df -h; echo; read -rp "Tekan Enter untuk tutup..." _'
     fi
 fi
 

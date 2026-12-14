@@ -9,9 +9,9 @@ fi
 case "${BLOCK_BUTTON:-0}" in
     1)
         if command -v bluetui >/dev/null 2>&1; then
-            setsid -f alacritty --class floating-tui -e bluetui >/dev/null 2>&1
+            "$(dirname "$0")/toggle-popup" tui bluetooth bluetui
         else
-            setsid -f alacritty --class floating-tui -e bluetoothctl >/dev/null 2>&1
+            "$(dirname "$0")/toggle-popup" tui bluetooth bluetoothctl
         fi
         ;;
     3)

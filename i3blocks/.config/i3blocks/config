@@ -30,11 +30,11 @@ signal=10
 interval=5
 signal=12
 
-[wifi]
-interval=5
-
 [battery]
 interval=15
+
+[wifi]
+interval=5
 
 [clock]
 interval=10

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
-    setsid -f alacritty --class floating-tui -e btop >/dev/null 2>&1
+    "$(dirname "$0")/toggle-popup" tui btop btop
 fi
 
 temp_path=""

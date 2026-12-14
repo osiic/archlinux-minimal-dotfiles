@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
-    setsid -f alacritty --class floating-tui -e nmtui >/dev/null 2>&1
+    "$(dirname "$0")/toggle-popup" tui wifi nmtui
 fi
 
 if ! command -v nmcli >/dev/null 2>&1; then

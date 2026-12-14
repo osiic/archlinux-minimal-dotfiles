@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Toggle popup window dari i3blocks:
+# - Jika window sudah terbuka -> tutup (kill)
+# - Jika belum terbuka -> buka secara floating & terpusat
+# Usage:
+#   toggle-popup tui <id> <cmd...>
+#   toggle-popup gui <i3_match> <cmd...>
+
+mode="$1"
+shift
+
+case "$mode" in
+    tui)
+        id="$1"
+        shift
+        if i3-msg -t get_tree 2>/dev/null | grep -q "\"instance\":\"bar_${id}\""; then
+            i3-msg -q "[instance=\"^bar_${id}$\"] kill" >/dev/null 2>&1 || true
+        else
+            setsid -f alacritty --class "floating-tui,bar_${id}" -e "$@" >/dev/null 2>&1
+        fi
+        ;;
+    gui)
+        match_regex="$1"
+        shift
+        if i3-msg -t get_tree 2>/dev/null | grep -qiE "\"class\":\"[^\"]*${match_regex}[^\"]*\""; then
+            i3-msg -q "[class=\"(?i)${match_regex}\"] kill" >/dev/null 2>&1 || true
+        else
+            setsid -f "$@" >/dev/null 2>&1
+        fi
+        ;;
+    *)
+        echo "Unknown mode: $mode" >&2
+        exit 1
+        ;;
+esac

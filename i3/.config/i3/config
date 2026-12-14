@@ -62,9 +62,10 @@ set $refresh_brightness pkill -RTMIN+11 i3blocks
 bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl set +5% && $refresh_brightness
 bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%- && $refresh_brightness
 
-# Floating rules for status-bar popups (btop, nmtui, bluetui, pavucontrol)
-for_window [class="floating-tui"] floating enable, resize set 920 600, move position center
-for_window [class="Pavucontrol|org.pulseaudio.pavucontrol"] floating enable, resize set 820 520, move position center
+# Floating rules for status-bar popups (btop, nmtui, bluetui, pavucontrol, thunar)
+for_window [class="^floating-tui$"] floating enable, resize set 920 600, move position center
+for_window [class="(?i)pavucontrol"] floating enable, resize set 820 520, move position center
+for_window [class="(?i)^thunar$"] floating enable, resize set 920 600, move position center
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
