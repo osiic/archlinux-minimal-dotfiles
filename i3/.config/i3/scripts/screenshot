@@ -1,41 +1,77 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Screenshot helper untuk i3 + maim + xclip
-# Usage: screenshot [area|full]
+# Screenshot helper untuk i3 + maim + xclip + dmenu (Catppuccin Mocha)
+# Usage: screenshot [menu|area-clip|area-save|full-clip|full-save]
 
-mode="${1:-area}"
-out_dir="$HOME/Pictures/Screenshots"
-mkdir -p "$out_dir"
-file="$out_dir/screenshot-$(date +%Y%m%d-%H%M%S).png"
+mode="${1:-menu}"
 
+if [ "$mode" = "menu" ]; then
+    choice=$(printf '%s\n' \
+        "1. Area -> Clipboard saja" \
+        "2. Area -> File + Clipboard" \
+        "3. Layar Penuh -> Clipboard saja" \
+        "4. Layar Penuh -> File + Clipboard" \
+        | dmenu -i -l 4 -p "Screenshot:" -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'JetBrainsMono Nerd Font:size=10' || true)
+
+    case "$choice" in
+        1.*) mode="area-clip" ;;
+        2.*) mode="area-save" ;;
+        3.*) mode="full-clip" ;;
+        4.*) mode="full-save" ;;
+        *)   exit 0 ;;
+    esac
+fi
+
+save_file=false
+maim_mode="area"
 case "$mode" in
-    area)
-        # Beri jeda singkat agar X11/i3 melepas keyboard grab dari shortcut sebelum maim -s
+    area-clip) maim_mode="area"; save_file=false ;;
+    area-save) maim_mode="area"; save_file=true ;;
+    full-clip) maim_mode="full"; save_file=false ;;
+    full-save) maim_mode="full"; save_file=true ;;
+    *)
+        echo "Usage: screenshot [menu|area-clip|area-save|full-clip|full-save]" >&2
+        exit 1
+        ;;
+esac
+
+if [ "$save_file" = true ]; then
+    out_dir="$HOME/Pictures/Screenshots"
+    mkdir -p "$out_dir"
+    target="$out_dir/screenshot-$(date +%Y%m%d-%H%M%S).png"
+else
+    target="$(mktemp /tmp/screenshot-XXXXXX.png)"
+    trap 'rm -f "$target"' EXIT
+fi
+
+capture() {
+    if [ "$maim_mode" = "area" ]; then
         sleep 0.2
-        err_msg=""
-        if ! err_msg="$(maim -s -u "$file" 2>&1)"; then
-            rm -f "$file"
+        local err_msg=""
+        if ! err_msg="$(maim -s -u "$target" 2>&1)"; then
+            [ "$save_file" = true ] && rm -f "$target"
             if [[ "$err_msg" != *"cancelled"* ]] && [ -n "$err_msg" ] && command -v notify-send >/dev/null 2>&1; then
                 notify-send -u critical -t 4000 "Screenshot Gagal" "$err_msg" >/dev/null 2>&1 || true
             fi
             exit 0
         fi
-        ;;
-    full)
-        maim -u "$file"
-        ;;
-    *)
-        echo "Usage: screenshot [area|full]" >&2
-        exit 1
-        ;;
-esac
+    else
+        maim -u "$target"
+    fi
+}
 
-if [ -s "$file" ]; then
-    xclip -selection clipboard -t image/png -i "$file" </dev/null >/dev/null 2>&1
+capture
+
+if [ -s "$target" ]; then
+    xclip -selection clipboard -t image/png -i "$target" </dev/null >/dev/null 2>&1
     if command -v notify-send >/dev/null 2>&1; then
-        notify-send -t 3000 -i "$file" "Screenshot Disimpan" "Disalin ke clipboard & disimpan ke $(basename "$file")" >/dev/null 2>&1 || true
+        if [ "$save_file" = true ]; then
+            notify-send -t 3000 -i "$target" "Screenshot Disimpan" "Clipboard + $(basename "$target")" >/dev/null 2>&1 || true
+        else
+            notify-send -t 2500 "Screenshot Disalin" "Masuk ke clipboard (tanpa file)" >/dev/null 2>&1 || true
+        fi
     fi
 else
-    rm -f "$file"
+    [ "$save_file" = true ] && rm -f "$target"
 fi
