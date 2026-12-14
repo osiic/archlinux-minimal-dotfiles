@@ -59,8 +59,8 @@ CORE_PACKAGES=(
     git stow base-devel
     # Display server & i3 minimal
     xorg-server xorg-xinit xorg-xinput mesa brightnessctl
-    i3-wm i3blocks i3lock dmenu clipmenu maim xclip dunst libnotify thunar
-    bluetui pavucontrol
+    i3-wm i3blocks i3lock dmenu clipmenu maim xclip dunst libnotify
+    thunar gvfs gvfs-mtp thunar-volman tumbler bluetui pavucontrol
     # Terminal, shell, editor, monitors
     alacritty starship vim btop fastfetch tmux
     # Audio & system
@@ -128,6 +128,8 @@ backup_existing_configs() {
         "$HOME/.config/i3"
         "$HOME/.config/i3blocks"
         "$HOME/.config/dunst/dunstrc"
+        "$HOME/.config/gtk-3.0"
+        "$HOME/.config/gtk-4.0"
         "$HOME/.config/btop"
         "$HOME/.config/fastfetch"
     )

@@ -36,7 +36,7 @@ Seluruh komponen (`i3`, `i3status`/`i3blocks`, `dmenu`, `alacritty`, `starship`,
 ### D. Arsitektur Modular (`~/.dotfiles` + GNU Stow + Submodules)
 - **General & Tanpa Dependensi SSH:** `~/.dotfiles` memakai URL HTTPS untuk submodules agar bisa di-clone dan dipakai siapa saja tanpa SSH key maupun repo private. (Setup `~/.ssh` pribadi & Git identity tetap dikelola terpisah oleh masing-masing pengguna.)
 - **Submodules (`~/.dotfiles/submodules/`):** `osiic/alacritty`, `osiic/starship`, `osiic/vim`, `osiic/dunst`, di-symlink dengan `stow` dan filter `--ignore`.
-- **Stow Packages (`~/.dotfiles/<pkg>/`):** `bash`, `xinit`, `i3`, `i3blocks`, `btop`, `fastfetch`.
+- **Stow Packages (`~/.dotfiles/<pkg>/`):** `bash`, `xinit`, `i3`, `i3blocks`, `gtk`, `btop`, `fastfetch`.
 
 ---
 

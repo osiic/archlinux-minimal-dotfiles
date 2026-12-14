@@ -36,7 +36,7 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `libnotify` | Utilitas `notify-send` untuk `dunst` | **[Sudah]** Terpasang |
 | `maim` + `xclip` | Screenshot ringan & clipboard (`Alt+Shift+s`) | **[Sudah]** Terpasang |
 | `feh` | Wallpaper setter & image viewer ringan | **[Belum]** — |
-| `thunar` | File manager grafis ringan | **[Belum]** Tambah `gvfs` hanya jika butuh automount USB |
+| `thunar` (+ `gvfs`, `gvfs-mtp`, `thunar-volman`) | File manager grafis ringan + automount USB/HP | `thunar` **[Sudah]**; `gvfs` / `gvfs-mtp` / `thunar-volman` **[Belum]** |
 | `brightnessctl` | Kontrol kecerahan layar laptop | **[Belum]** — |
 | `pavucontrol` | GUI pengatur audio PipeWire | **[Belum]** Dipanggil klik kanan volume di `i3blocks` |
 | `bluetui` | TUI pengatur Bluetooth | **[Belum]** Dipanggil klik kiri bluetooth di `i3blocks` |
