@@ -67,7 +67,7 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 | :--- | :--- | :--- |
 | `Super + Enter` | Buka terminal (`alacritty`) | — |
 | `Super + d` | Buka launcher (`dmenu`) | Ketik nama aplikasi lalu Enter |
-| `Super + v` | Buka riwayat clipboard (`clipmenu`) | Pilih teks untuk disalin ulang |
+| `Super + v` | Buka riwayat clipboard (`dmenu`) | Simpan riwayat teks **&** gambar (`screenshot:` / `image:`) |
 | `Alt + Shift + s` | Menu screenshot (`maim` + `dmenu`) | Pilih Area/Layar Penuh → Clipboard saja atau File + Clipboard |
 | `Print` | Screenshot layar penuh (`maim`) | Otomatis masuk clipboard & `~/Pictures/Screenshots/` |
 | `Super + Shift + q` | Tutup window yang aktif | Quit window |

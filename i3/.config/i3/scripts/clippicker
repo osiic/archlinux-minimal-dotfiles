@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Unified clipboard picker via dmenu (Catppuccin Mocha):
+# - Menampilkan riwayat gambar/screenshot (screenshot:time.png / image:time.png)
+# - Menampilkan riwayat teks dari clipmenu
+# - Jika gambar dipilih -> disalin ulang ke clipboard X11 (image/png)
+
+img_cache="${XDG_CACHE_HOME:-$HOME/.cache}/clip-images"
+cm_dir="${CM_DIR:-${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}}"
+cache_dir="$cm_dir/clipmenu.6.$USER"
+cache_file="$cache_dir/line_cache"
+mkdir -p "$img_cache"
+
+# Tangkap gambar aktif di clipboard (mis. copy image dari browser) jika belum ada di cache
+capture_active_image() {
+    command -v xclip >/dev/null 2>&1 || return 0
+    if xclip -selection clipboard -t TARGETS -o 2>/dev/null | grep -qx 'image/png'; then
+        local tmp_img hash
+        tmp_img="$(mktemp /tmp/clip-img-XXXXXX.png)"
+        if xclip -selection clipboard -t image/png -o > "$tmp_img" 2>/dev/null && [ -s "$tmp_img" ]; then
+            hash="$(sha256sum "$tmp_img" | awk '{print $1}')"
+            if ! grep -qxF "$hash" "$img_cache/.hashes" 2>/dev/null; then
+                local dest="$img_cache/image-$(date +%Y%m%d-%H%M%S).png"
+                mv "$tmp_img" "$dest"
+                printf '%s\n' "$hash" >> "$img_cache/.hashes"
+                tail -n 50 "$img_cache/.hashes" > "$img_cache/.hashes.tmp" && mv "$img_cache/.hashes.tmp" "$img_cache/.hashes"
+                ls -1t "$img_cache"/*.png 2>/dev/null | tail -n +21 | xargs -r rm -f
+                return 0
+            fi
+        fi
+        rm -f "$tmp_img"
+    fi
+}
+
+capture_active_image
+
+build_menu() {
+    shopt -s nullglob
+    local f base
+    while IFS= read -r f; do
+        [ -f "$f" ] || continue
+        base="$(basename "$f")"
+        case "$base" in
+            screenshot-*.png)
+                printf 'screenshot:%s\n' "${base#screenshot-}"
+                ;;
+            image-*.png)
+                printf 'image:%s\n' "${base#image-}"
+                ;;
+        esac
+    done < <(ls -1t "$img_cache"/*.png 2>/dev/null || true)
+
+    if [ -r "$cache_file" ]; then
+        LC_ALL=C sort -rnk 1 < "$cache_file" | cut -d' ' -f2- | awk '!seen[$0]++' | head -n 25
+    fi
+}
+
+chosen="$(build_menu | dmenu -i -l 15 -p "Clipboard:" -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'JetBrainsMono Nerd Font:size=10' || true)"
+[ -n "$chosen" ] || exit 0
+
+# Cek apakah pilihan adalah entry gambar
+if [[ "$chosen" == screenshot:* ]]; then
+    img_path="$img_cache/screenshot-${chosen#screenshot:}"
+    if [ -f "$img_path" ]; then
+        xclip -selection clipboard -t image/png -i "$img_path" </dev/null >/dev/null 2>&1
+        command -v notify-send >/dev/null 2>&1 && notify-send -t 2000 -i "$img_path" "Clipboard Gambar" "$chosen siap di-paste (Ctrl+v)" >/dev/null 2>&1 || true
+        exit 0
+    fi
+elif [[ "$chosen" == image:* ]]; then
+    img_path="$img_cache/image-${chosen#image:}"
+    if [ -f "$img_path" ]; then
+        xclip -selection clipboard -t image/png -i "$img_path" </dev/null >/dev/null 2>&1
+        command -v notify-send >/dev/null 2>&1 && notify-send -t 2000 -i "$img_path" "Clipboard Gambar" "$chosen siap di-paste (Ctrl+v)" >/dev/null 2>&1 || true
+        exit 0
+    fi
+fi
+
+# Jika bukan gambar, restore entry teks dari cache clipmenu
+if [ -d "$cache_dir" ]; then
+    text_file="$cache_dir/$(cksum <<< "$chosen")"
+    if [ -f "$text_file" ]; then
+        for sel in clipboard primary; do
+            xsel --logfile /dev/null -i --"$sel" < "$text_file"
+        done
+    fi
+fi

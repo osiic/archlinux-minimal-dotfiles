@@ -2,9 +2,12 @@
 set -euo pipefail
 
 # Screenshot helper untuk i3 + maim + xclip + dmenu (Catppuccin Mocha)
+# Menyimpan salinan riwayat ke ~/.cache/clip-images agar muncul di Super+v (clippicker).
 # Usage: screenshot [menu|area-clip|area-save|full-clip|full-save]
 
 mode="${1:-menu}"
+img_cache="${XDG_CACHE_HOME:-$HOME/.cache}/clip-images"
+mkdir -p "$img_cache"
 
 if [ "$mode" = "menu" ]; then
     choice=$(printf '%s\n' \
@@ -36,21 +39,24 @@ case "$mode" in
         ;;
 esac
 
+ts="$(date +%Y%m%d-%H%M%S)"
+cache_file="$img_cache/screenshot-${ts}.png"
+
 if [ "$save_file" = true ]; then
     out_dir="$HOME/Pictures/Screenshots"
     mkdir -p "$out_dir"
-    target="$out_dir/screenshot-$(date +%Y%m%d-%H%M%S).png"
+    target="$out_dir/screenshot-${ts}.png"
 else
-    target="$(mktemp /tmp/screenshot-XXXXXX.png)"
-    trap 'rm -f "$target"' EXIT
+    target="$cache_file"
 fi
 
 capture() {
     if [ "$maim_mode" = "area" ]; then
+        # Jeda singkat agar X11 melepas keyboard grab sebelum maim -s
         sleep 0.2
         local err_msg=""
         if ! err_msg="$(maim -s -u "$target" 2>&1)"; then
-            [ "$save_file" = true ] && rm -f "$target"
+            rm -f "$target"
             if [[ "$err_msg" != *"cancelled"* ]] && [ -n "$err_msg" ] && command -v notify-send >/dev/null 2>&1; then
                 notify-send -u critical -t 4000 "Screenshot Gagal" "$err_msg" >/dev/null 2>&1 || true
             fi
@@ -64,14 +70,27 @@ capture() {
 capture
 
 if [ -s "$target" ]; then
+    if [ "$save_file" = true ]; then
+        cp "$target" "$cache_file"
+    fi
+
+    # Catat hash supaya clippicker tidak menduplikasi screenshot sebagai "image:"
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum "$cache_file" | awk '{print $1}' >> "$img_cache/.hashes"
+        tail -n 50 "$img_cache/.hashes" > "$img_cache/.hashes.tmp" && mv "$img_cache/.hashes.tmp" "$img_cache/.hashes"
+    fi
+
+    # Pertahankan maksimal 20 gambar terbaru di cache
+    ls -1t "$img_cache"/*.png 2>/dev/null | tail -n +21 | xargs -r rm -f
+
     xclip -selection clipboard -t image/png -i "$target" </dev/null >/dev/null 2>&1
     if command -v notify-send >/dev/null 2>&1; then
         if [ "$save_file" = true ]; then
             notify-send -t 3000 -i "$target" "Screenshot Disimpan" "Clipboard + $(basename "$target")" >/dev/null 2>&1 || true
         else
-            notify-send -t 2500 "Screenshot Disalin" "Masuk ke clipboard (tanpa file)" >/dev/null 2>&1 || true
+            notify-send -t 2500 -i "$cache_file" "Screenshot Disalin" "Masuk clipboard & history (Super+v)" >/dev/null 2>&1 || true
         fi
     fi
 else
-    [ "$save_file" = true ] && rm -f "$target"
+    rm -f "$target" "$cache_file"
 fi
