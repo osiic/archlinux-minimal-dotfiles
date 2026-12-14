@@ -127,6 +127,7 @@ backup_existing_configs() {
         "$HOME/.config/alacritty/themes"
         "$HOME/.config/i3"
         "$HOME/.config/i3blocks"
+        "$HOME/.config/dunst"
         "$HOME/.config/btop"
         "$HOME/.config/fastfetch"
     )

@@ -32,7 +32,7 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `starship` | Shell prompt cepat & modular | **[Sudah]** Terpasang + ada sub-repo `osiic/starship` (belum aktif di `.bashrc`) |
 | `dmenu` | Application launcher ringan | **[Sudah]** Dipilih sebagai launcher utama (menggantikan `rofi`) |
 | `clipmenu` | Riwayat clipboard berbasis `dmenu` (`Super+v`) | **[Sudah]** Terpasang (~14 KiB, pakai `clipnotify`) |
-| `dunst` | Notification daemon ringan | **[Sudah]** Terpasang (tinggal config tema Catppuccin Mocha) |
+| `dunst` | Notification daemon ringan | **[Sudah]** Terpasang + tema Catppuccin Mocha via Stow |
 | `libnotify` | Utilitas `notify-send` untuk `dunst` | **[Sudah]** Terpasang |
 | `maim` + `xclip` | Screenshot ringan & clipboard (`Alt+Shift+s`) | **[Sudah]** Terpasang |
 | `feh` | Wallpaper setter & image viewer ringan | **[Belum]** — |

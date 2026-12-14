@@ -37,6 +37,7 @@ PACKAGES=(
     "xinit"
     "i3"
     "i3blocks"
+    "dunst"
     "btop"
     "fastfetch"
 )
