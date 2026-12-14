@@ -77,11 +77,11 @@ if [ -s "$target" ]; then
     # Catat hash supaya clippicker tidak menduplikasi screenshot sebagai "image:"
     if command -v sha256sum >/dev/null 2>&1; then
         sha256sum "$cache_file" | awk '{print $1}' >> "$img_cache/.hashes"
-        tail -n 50 "$img_cache/.hashes" > "$img_cache/.hashes.tmp" && mv "$img_cache/.hashes.tmp" "$img_cache/.hashes"
+        tail -n 500 "$img_cache/.hashes" > "$img_cache/.hashes.tmp" && mv "$img_cache/.hashes.tmp" "$img_cache/.hashes"
     fi
 
-    # Pertahankan maksimal 20 gambar terbaru di cache
-    ls -1t "$img_cache"/*.png 2>/dev/null | tail -n +21 | xargs -r rm -f
+    # Pertahankan maksimal 500 gambar terbaru di cache
+    ls -1t "$img_cache"/*.png 2>/dev/null | tail -n +501 | xargs -r rm -f
 
     xclip -selection clipboard -t image/png -i "$target" </dev/null >/dev/null 2>&1
     if command -v notify-send >/dev/null 2>&1; then

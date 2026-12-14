@@ -7,7 +7,7 @@ set -euo pipefail
 # - Jika gambar dipilih -> disalin ulang ke clipboard X11 (image/png)
 
 img_cache="${XDG_CACHE_HOME:-$HOME/.cache}/clip-images"
-cm_dir="${CM_DIR:-${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}}"
+cm_dir="${CM_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/clipmenu}"
 cache_dir="$cm_dir/clipmenu.6.$USER"
 cache_file="$cache_dir/line_cache"
 mkdir -p "$img_cache"
@@ -24,8 +24,8 @@ capture_active_image() {
                 local dest="$img_cache/image-$(date +%Y%m%d-%H%M%S).png"
                 mv "$tmp_img" "$dest"
                 printf '%s\n' "$hash" >> "$img_cache/.hashes"
-                tail -n 50 "$img_cache/.hashes" > "$img_cache/.hashes.tmp" && mv "$img_cache/.hashes.tmp" "$img_cache/.hashes"
-                ls -1t "$img_cache"/*.png 2>/dev/null | tail -n +21 | xargs -r rm -f
+                tail -n 500 "$img_cache/.hashes" > "$img_cache/.hashes.tmp" && mv "$img_cache/.hashes.tmp" "$img_cache/.hashes"
+                ls -1t "$img_cache"/*.png 2>/dev/null | tail -n +501 | xargs -r rm -f
                 return 0
             fi
         fi
@@ -52,7 +52,7 @@ build_menu() {
     done < <(ls -1t "$img_cache"/*.png 2>/dev/null || true)
 
     if [ -r "$cache_file" ]; then
-        LC_ALL=C sort -rnk 1 < "$cache_file" | cut -d' ' -f2- | awk '!seen[$0]++' | head -n 25
+        LC_ALL=C sort -rnk 1 < "$cache_file" | cut -d' ' -f2- | awk '!seen[$0]++'
     fi
 }
 
