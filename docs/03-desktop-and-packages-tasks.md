@@ -27,7 +27,8 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `microsoft-edge-stable-bin` | Web browser utama (AUR via `paru`) | **[Sudah]** Terpasang (menggantikan `firefox`) |
 | `vim` | Text editor terminal utama | **[Sudah]** Terpasang + sub-repo `osiic/vim` |
 | `neovim` (`nvim`) | Text editor modern | **[Belum]** Rencana di-config & di-sync ke dotfiles |
-| `btop` | System resource monitor | **[Sudah]** Terpasang (konfigurasi masih default) |
+| `btop` | System resource monitor | **[Sudah]** Terpasang + tema Catppuccin Mocha via Stow |
+| `fastfetch` | System info ringkas di terminal | **[Sudah]** Terpasang + config Catppuccin Mocha via Stow |
 | `starship` | Shell prompt cepat & modular | **[Sudah]** Terpasang + ada sub-repo `osiic/starship` (belum aktif di `.bashrc`) |
 | `dmenu` | Application launcher ringan | **[Sudah]** Dipilih sebagai launcher utama (menggantikan `rofi`) |
 | `dunst` | Notification daemon ringan | **[Belum]** — |

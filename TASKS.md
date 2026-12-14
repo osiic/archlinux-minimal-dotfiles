@@ -73,11 +73,11 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [ ] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*`) & suara (`i3status` / indikator volume).
   - [ ] Screenshot (`maim` + `xclip` + keybind `Print`) & notifikasi (`dunst` + `libnotify` tema **Catppuccin Mocha**).
   - [ ] File manager (`thunar`) & config aman untuk Microsoft Edge / Antigravity (hanya flags/settings non-sensitif).
-- [ ] **Langkah 5 — Editor & Monitor (`nvim`, `btop`):**
+- [x] **Langkah 5 — Editor & Monitor (`vim`, `btop`, `fastfetch`):**
   - [x] `vim` (`~/.vimrc`) sudah terpasang & tersinkron via submodule `osiic/vim`.
-  - [ ] Konfigurasi `~/.config/nvim/` (modular/sub-repo jika diinginkan) dan tema **Catppuccin Mocha** untuk `btop`.
-- [ ] **Langkah 6 — Bootstrap Installer Laptop Baru (`install.sh`):**
-  - [ ] Buat skrip instalasi terpadu (paket Arch + AUR `paru`, init submodules, `stow`, enable services) untuk mesin baru.
+  - [x] Konfigurasi `btop` (tema **Catppuccin Mocha** + `vim_keys = true`) & `fastfetch` (layout ringkas **Catppuccin Mocha**), lalu sync via `sync.sh`.
+- [x] **Langkah 6 — Bootstrap Installer Terpadu (`install.sh`):**
+  - [x] Buat `install.sh` terpadu (general tanpa SSH: paket Arch inti + AUR opsional `paru`, `git submodule update --init --recursive`, backup otomatis, `sync.sh`, enable services). *(Akan terus diperbarui saat paket di Langkah 4 bertambah.)*
 - [ ] Evaluasi `picom`: **jangan pasang** jika tidak ada *screen tearing* atau artefak visual yang mengganggu.
 - [ ] Audit `systemctl --user` dan `systemctl list-unit-files --state=enabled` — matikan service yang tidak perlu.
 - [ ] Uji fungsi hardware penuh:

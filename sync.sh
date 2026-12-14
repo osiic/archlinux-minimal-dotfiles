@@ -36,6 +36,8 @@ PACKAGES=(
     "bash"
     "xinit"
     "i3"
+    "btop"
+    "fastfetch"
 )
 
 for pkg in "${PACKAGES[@]}"; do

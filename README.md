@@ -44,4 +44,15 @@ Repo ini terletak di `~/.dotfiles` dan dikelola secara modular dengan **GNU Stow
 2. **[docs/01-hardware-and-partitioning.md](docs/01-hardware-and-partitioning.md)** — Layout partisi dual-boot & strategi ESP `100M`.
 3. **[docs/02-base-installation-tasks.md](docs/02-base-installation-tasks.md)** — Tahap 4 & 5: Base system, kernel, microcode, GRUB, jaringan, audio, power management.
 4. **[docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packages-tasks.md)** — Tahap 6: Paket Xorg + i3 minimal & pemetaan adaptasi dari `kurealnum/dotfiles`.
-5. **[docs/04-customization-and-optimization-tasks.md](docs/04-customization-and-optimization-tasks.md)** — Tahap 7–11: Tema (Catppuccin Mocha / Rose Pine), sinkronisasi sub-repo dotfiles (`alacritty`, `starship`, `vim`/`nvim`, `i3`, `btop`), optimasi service/RAM, dan pengujian stabilitas.
+5. **[docs/04-customization-and-optimization-tasks.md](docs/04-customization-and-optimization-tasks.md)** — Tahap 7–11: Tema Catppuccin Mocha, sinkronisasi sub-repo & Stow (`alacritty`, `starship`, `vim`, `i3`, `btop`, `fastfetch`), `install.sh` terpadu, optimasi service/RAM, dan pengujian stabilitas.
+
+---
+
+## Quick Start (Mesin Arch Linux Baru)
+
+```bash
+git clone --recursive https://github.com/osiic/archlinux-minimal-dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+./install.sh          # install paket + init submodules + backup + stow
+./install.sh --sync-only  # hanya sync symlink tanpa install paket
+```
