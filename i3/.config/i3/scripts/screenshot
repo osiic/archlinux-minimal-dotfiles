@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Screenshot helper untuk i3 + maim + xclip
+# Usage: screenshot [area|full]
+
+mode="${1:-area}"
+out_dir="$HOME/Pictures/Screenshots"
+mkdir -p "$out_dir"
+file="$out_dir/screenshot-$(date +%Y%m%d-%H%M%S).png"
+
+case "$mode" in
+    area)
+        if ! maim -s -u "$file" 2>/dev/null; then
+            rm -f "$file"
+            exit 0
+        fi
+        ;;
+    full)
+        maim -u "$file"
+        ;;
+    *)
+        echo "Usage: screenshot [area|full]" >&2
+        exit 1
+        ;;
+esac
+
+if [ -s "$file" ]; then
+    xclip -selection clipboard -t image/png -i "$file"
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -t 3000 -i "$file" "Screenshot Disimpan" "Disalin ke clipboard & disimpan ke $(basename "$file")" >/dev/null 2>&1 || true
+    fi
+else
+    rm -f "$file"
+fi

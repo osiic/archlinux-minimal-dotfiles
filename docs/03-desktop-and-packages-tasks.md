@@ -31,9 +31,10 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `fastfetch` | System info ringkas di terminal | **[Sudah]** Terpasang + config Catppuccin Mocha via Stow |
 | `starship` | Shell prompt cepat & modular | **[Sudah]** Terpasang + ada sub-repo `osiic/starship` (belum aktif di `.bashrc`) |
 | `dmenu` | Application launcher ringan | **[Sudah]** Dipilih sebagai launcher utama (menggantikan `rofi`) |
-| `dunst` | Notification daemon ringan | **[Belum]** — |
-| `libnotify` | Utilitas `notify-send` untuk `dunst` | **[Belum]** — |
-| `maim` + `xclip` | Screenshot ringan & clipboard | **[Belum]** Alternatif ringan dari `flameshot` |
+| `clipmenu` | Riwayat clipboard berbasis `dmenu` (`Super+v`) | **[Belum]** Ringan (~14 KiB), pakai `clipnotify` |
+| `dunst` | Notification daemon ringan | **[Sudah]** Terpasang (tinggal config tema Catppuccin Mocha) |
+| `libnotify` | Utilitas `notify-send` untuk `dunst` | **[Sudah]** Terpasang |
+| `maim` + `xclip` | Screenshot ringan & clipboard (`Alt+Shift+s`) | **[Sudah]** Terpasang |
 | `feh` | Wallpaper setter & image viewer ringan | **[Belum]** — |
 | `thunar` | File manager grafis ringan | **[Belum]** Tambah `gvfs` hanya jika butuh automount USB |
 | `brightnessctl` | Kontrol kecerahan layar laptop | **[Belum]** — |

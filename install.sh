@@ -59,7 +59,7 @@ CORE_PACKAGES=(
     git stow base-devel
     # Display server & i3 minimal
     xorg-server xorg-xinit xorg-xinput mesa brightnessctl
-    i3-wm i3blocks i3lock dmenu dunst libnotify thunar
+    i3-wm i3blocks i3lock dmenu clipmenu maim xclip dunst libnotify thunar
     bluetui pavucontrol
     # Terminal, shell, editor, monitors
     alacritty starship vim btop fastfetch tmux

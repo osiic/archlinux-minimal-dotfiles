@@ -67,6 +67,9 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 | :--- | :--- | :--- |
 | `Super + Enter` | Buka terminal (`alacritty`) | — |
 | `Super + d` | Buka launcher (`dmenu`) | Ketik nama aplikasi lalu Enter |
+| `Super + v` | Buka riwayat clipboard (`clipmenu`) | Pilih teks untuk disalin ulang |
+| `Alt + Shift + s` | Screenshot pilih area (`maim`) | Otomatis masuk clipboard & `~/Pictures/Screenshots/` |
+| `Print` | Screenshot layar penuh (`maim`) | Otomatis masuk clipboard & `~/Pictures/Screenshots/` |
 | `Super + Shift + q` | Tutup window yang aktif | Quit window |
 | `Super + Shift + x` | Kunci layar (`i3lock`) | Layar Catppuccin Mocha base |
 | `Super + h / j / k / l` | Pindah fokus kiri / bawah / atas / kanan | Bisa juga pakai tombol panah |
