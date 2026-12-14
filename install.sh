@@ -164,6 +164,9 @@ enable_services() {
     for usvc in pipewire.socket pipewire-pulse.socket wireplumber.service; do
         systemctl --user enable --now "$usvc" >/dev/null 2>&1 || true
     done
+    if command -v gsettings >/dev/null 2>&1; then
+        gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' >/dev/null 2>&1 || true
+    fi
     ok "Services checked."
 }
 

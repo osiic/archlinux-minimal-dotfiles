@@ -22,7 +22,12 @@
 
 window,
 dialog,
-.background {
+.background,
+paned,
+notebook,
+stack,
+scrolledwindow,
+viewport {
     background-color: #1e1e2e;
     color: #cdd6f4;
 }
@@ -43,14 +48,21 @@ placessidebar {
     color: #cdd6f4;
 }
 
+.view,
+.view text,
+iconview,
+iconview.view,
+treeview.view,
+textview,
+textview text,
 .thunar .standard-view,
 .thunar view,
-treeview.view,
-iconview.view {
+.thunar iconview {
     background-color: #1e1e2e;
     color: #cdd6f4;
 }
 
+.view:selected,
 treeview.view:selected,
 iconview.view:selected,
 placessidebar row:selected,
@@ -59,9 +71,33 @@ row:selected {
     color: #cba6f7;
 }
 
-entry,
-button {
+entry {
+    background-color: #181825;
+    color: #cdd6f4;
     border-color: #45475a;
+}
+
+button {
+    background-color: #313244;
+    color: #cdd6f4;
+    border-color: #45475a;
+}
+
+button:hover {
+    background-color: #45475a;
+}
+
+menu,
+popover,
+.context-menu {
+    background-color: #181825;
+    color: #cdd6f4;
+    border: 1px solid #313244;
+}
+
+menuitem:hover {
+    background-color: #313244;
+    color: #cba6f7;
 }
 
 statusbar {
