@@ -41,16 +41,15 @@ Detail teknis: [docs/02-base-installation-tasks.md](docs/02-base-installation-ta
 ## Fase C: Instalasi Desktop Minimal (Xorg + i3)
 Detail teknis: [docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packages-tasks.md)
 
-- [x] Install display server & window manager inti: `xorg-server`, `xorg-xinit`, `xorg-xinput`, `i3-wm`, `i3lock`, `i3status`, `dmenu`, `mesa`.
-- [ ] Install komponen desktop pelengkap yang masih belum terpasang:
-  - [x] Status bar interaktif: `i3blocks` sudah terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam]`).
-  - [x] Utilitas status bar, screenshot, & clipboard terpasang: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `maim`, `xclip`, `clipmenu`.
-  - [ ] Paket pelengkap lain: `xdg-utils`, `intel-media-driver`, `feh`.
-- [x] Install aplikasi yang sudah dipakai saat ini: `alacritty`, `microsoft-edge-stable-bin` (pengganti `firefox`), `vim`, `btop`, `starship`, `tmux`, `paru`.
-- [ ] Install `neovim` *(jika tetap ingin menggunakan `nvim` selain `vim`)*.
+- [x] Install display server & window manager inti: `xorg-server`, `xorg-xinit`, `xorg-xinput`, `i3-wm`, `i3lock`, `i3blocks`, `dmenu`, `mesa`.
+- [x] Install komponen desktop pelengkap:
+  - [x] Status bar interaktif: `i3blocks` terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam]`).
+  - [x] Utilitas status bar, screenshot, clipboard, & automount terpasang: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`, `maim`, `xclip`, `clipmenu`, `brightnessctl`, `xdg-utils`, `intel-media-driver`.
+  - [ ] Paket opsional: `feh` (wallpaper setter, jika nanti dibutuhkan), `neovim` (opsional jika ingin `nvim` selain `vim`).
+- [x] Install aplikasi utama: `alacritty`, `microsoft-edge-stable-bin`, `antigravity-cli` (`agy`), `vim`, `btop`, `fastfetch`, `starship`, `tmux`, `paru`.
 - [x] Install font: `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`.
-- [x] Konfigurasi awal `~/.xinitrc` (`exec i3`) *(catatan: file masih default Xorg dan dimiliki `root:root`, perlu dirapikan ke dotfiles)*.
-- [ ] Konfigurasi touchpad `libinput` (`/etc/X11/xorg.conf.d/30-touchpad.conf`) untuk *tap-to-click* & *natural scrolling* *(menggantikan `xinput set-prop 10 304 1` hardcoded di `i3/config`)*.
+- [x] Konfigurasi `~/.xinitrc` (`exec i3`) & sinkronkan ke `~/.dotfiles/xinit/`.
+- [x] Konfigurasi touchpad `libinput` (`/etc/X11/xorg.conf.d/30-touchpad.conf`) untuk *tap-to-click* & *natural scrolling*.
 - [x] Uji masuk ke sesi `i3` (`startx`), buka `alacritty`, dan browser (`microsoft-edge-stable`).
 
 ---
@@ -68,25 +67,24 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [x] Rapikan `submodules/starship/install.sh` & `README.md` (`osiic/starship`, `--config-only`, fix `.zshrc`/`.bashrc` init).
   - [x] Buat Stow package `bash` (`.bashrc` mengaktifkan `eval "$(starship init bash)"`, `.bash_profile`) dan `xinit` (`.xinitrc` menjalankan `exec i3`), lalu sync via `sync.sh`.
   - [x] Rapikan `~/.bashrc` (aktifkan `eval "$(starship init bash)"`), `~/.xinitrc`, dan biarkan konfigurasi Git user diatur terpisah oleh masing-masing pengguna.
-- [ ] **Langkah 4 — Desktop Core (`i3`, input, kecerahan, suara, screenshot, notifikasi, file manager):**
+- [x] **Langkah 4 — Desktop Core (`i3`, input, kecerahan, suara, screenshot, notifikasi, file manager, browser):**
   - [x] Pindahkan & adaptasi `~/.config/i3/config` ke `~/.dotfiles/i3/` (tema **Catppuccin Mocha**, `dmenu` Catppuccin Mocha, `wpctl` audio, tanpa `rofi`) dan sync via `stow`.
-  - [ ] Touchpad & keyboard: siapkan `xorg/etc/X11/xorg.conf.d/30-touchpad.conf` (sudah di repo + `install.sh`; tinggal copy ke `/etc/X11/xorg.conf.d/30-touchpad.conf`), `00-keyboard.conf` (`us`, `terminate:ctrl_alt_bksp`) terverifikasi, dan fallback `xinput` di `i3/config` sudah dihapus.
-  - [x] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*` + `modprobe/etc/modprobe.d/asus_wmi.conf`), suara (`wpctl`), dan status bar interaktif (`i3blocks` Catppuccin Mocha dengan aksi klik untuk `btop`, `bluetui`, `nmtui`, `pavucontrol`, `thunar`, `cal`+`dunst`, `power-profiles-daemon`).
+  - [x] Touchpad & keyboard: `/etc/X11/xorg.conf.d/30-touchpad.conf` terpasang, `00-keyboard.conf` (`us`, `terminate:ctrl_alt_bksp`) terverifikasi, dan fallback `xinput` di `i3/config` dihapus.
+  - [x] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*` + `/etc/modprobe.d/asus_wmi.conf`), suara (`wpctl`), dan status bar interaktif (`i3blocks` Catppuccin Mocha dengan aksi klik untuk `btop`, `bluetui`, `nmtui`, `pavucontrol`, `thunar`, `cal`+`dunst`, `power-profiles-daemon`).
   - [x] Screenshot (`maim` + `xclip` + `Alt+Shift+s` / `Print`), clipboard (`clipmenu` + `clippicker` gambar/teks di `Super+v`), & notifikasi (`dunst` tema **Catppuccin Mocha**).
-  - [x] File manager (`thunar`) + tema GTK3/GTK4 **Catppuccin Mocha** (`gtk-3.0`, `gtk-4.0`) sudah disiapkan & di-stow.
-  - [x] Microsoft Edge (`microsoft-edge-stable-flags.conf`, `mimeapps.list` default browser, `$BROWSER`) + `antigravity-cli` sudah dimasukkan langsung ke `install.sh` (dengan auto-bootstrap `paru-bin`).
-  - [ ] Automount USB/HP di `thunar` (`gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`) & `xdg-utils` + `intel-media-driver` (jika belum diinstall di mesin ini).
+  - [x] File manager (`thunar` + `gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`) + tema GTK3/GTK4 **Catppuccin Mocha** (`gtk-3.0`, `gtk-4.0`) terpasang & di-stow.
+  - [x] Microsoft Edge (`microsoft-edge-stable-flags.conf`, `mimeapps.list` default browser, `$BROWSER`, `xdg-settings`) + `antigravity-cli` (`agy`) + `intel-media-driver` terpasang & masuk `install.sh`.
 - [x] **Langkah 5 — Editor & Monitor (`vim`, `btop`, `fastfetch`):**
   - [x] `vim` (`~/.vimrc`) sudah terpasang & tersinkron via submodule `osiic/vim`.
   - [x] Konfigurasi `btop` (tema **Catppuccin Mocha** + `vim_keys = true`) & `fastfetch` (layout ringkas **Catppuccin Mocha**), lalu sync via `sync.sh`.
 - [x] **Langkah 6 — Bootstrap Installer Terpadu (`install.sh`):**
   - [x] Buat `install.sh` terpadu (general tanpa SSH: paket Arch inti + AUR opsional `paru`, `git submodule update --init --recursive`, backup otomatis, `sync.sh`, enable services). *(Akan terus diperbarui saat paket di Langkah 4 bertambah.)*
-- [ ] Evaluasi `picom`: **jangan pasang** jika tidak ada *screen tearing* atau artefak visual yang mengganggu.
-- [ ] Audit `systemctl --user` dan `systemctl list-unit-files --state=enabled` — matikan service yang tidak perlu.
-- [ ] Uji fungsi hardware penuh:
+- [x] Evaluasi `picom`: tidak dipasang (berjalan bersih tanpa tearing/artefak).
+- [x] Audit `systemctl --user` (4 unit) dan `systemctl list-unit-files --state=enabled` (11 unit) — bersih tanpa service berat yang tidak perlu.
+- [ ] Uji fungsi hardware penuh (oleh pengguna):
   - [ ] Wi-Fi (`rtw88_8821ce`) stabil setelah reboot & setelah suspend.
-  - [ ] Audio (`ALC897` via PipeWire) & tombol volume berfungsi.
-  - [ ] Brightness (`Fn` / `brightnessctl`) berfungsi.
-  - [ ] Touchpad & keyboard berfungsi.
+  - [ ] Audio (`ALC897` via PipeWire) & tombol volume (`F1–F3`) berfungsi penuh setelah reboot.
+  - [ ] Brightness (`F4–F5` / `brightnessctl`) & `asus_wmi fnlock_default=N` setelah reboot.
+  - [ ] Touchpad & keyboard berfungsi penuh setelah restart X / reboot.
   - [ ] Suspend (`systemctl suspend`, mode `deep`) & resume berjalan normal tanpa freeze.
-- [ ] Catat penggunaan RAM saat idle (`free -h`) dan waktu boot final (`systemd-analyze` saat ini: `14.774s` total).
+- [x] Catat baseline RAM & boot (`free -h`: ~2.5 GiB terpakai dengan Edge + CLI aktif, `zram0` `zstd` 3.8 GiB; `systemd-analyze`: kernel `2.246s` + userspace `4.421s`).

@@ -13,7 +13,7 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `xorg-xinit` | Menjalankan sesi `startx` (`~/.xinitrc`) | **[Sudah]** Terpasang |
 | `xorg-xinput` | Pengaturan touchpad/input runtime | **[Sudah]** Terpasang |
 | `mesa` | Driver userspace OpenGL/Vulkan Intel `i915` | **[Sudah]** Terpasang (wajib akselerasi GUI) |
-| `intel-media-driver` | Hardware video decoding (VA-API) Jasper Lake | **[Belum]** Meringankan CPU N4500 saat putar video |
+| `intel-media-driver` | Hardware video decoding (VA-API) Jasper Lake | **[Sudah]** Terpasang |
 | `i3-wm` | Tiling window manager | **[Sudah]** Terpasang |
 | `i3blocks` | Status bar ringan berbasis skrip (interaktif klik/scroll) | **[Sudah]** Terpasang & dikonfigurasi via Stow |
 | `i3lock` | Screen locker | **[Sudah]** Terpasang |
@@ -26,7 +26,7 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `alacritty` | Terminal emulator (GPU-accelerated) | **[Sudah]** Terpasang + ada sub-repo `osiic/alacritty` |
 | `microsoft-edge-stable-bin` | Web browser utama (AUR via `paru`) | **[Sudah]** Terpasang + flags VA-API/dark & `mimeapps.list` |
 | `antigravity-cli` | AI coding CLI companion (`agy`, AUR via `paru`) | **[Sudah]** Terpasang + otomatis di `install.sh` |
-| `xdg-utils` | `xdg-open` & `xdg-settings` untuk default browser | **[Belum]** Masuk `CORE_PACKAGES` di `install.sh` |
+| `xdg-utils` | `xdg-open` & `xdg-settings` untuk default browser | **[Sudah]** Terpasang (`microsoft-edge.desktop`) |
 | `vim` | Text editor terminal utama | **[Sudah]** Terpasang + sub-repo `osiic/vim` |
 | `neovim` (`nvim`) | Text editor modern | **[Belum]** Rencana di-config & di-sync ke dotfiles |
 | `btop` | System resource monitor | **[Sudah]** Terpasang + tema Catppuccin Mocha via Stow |
@@ -38,10 +38,10 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `libnotify` | Utilitas `notify-send` untuk `dunst` | **[Sudah]** Terpasang |
 | `maim` + `xclip` | Screenshot ringan & clipboard (`Alt+Shift+s`) | **[Sudah]** Terpasang |
 | `feh` | Wallpaper setter & image viewer ringan | **[Belum]** — |
-| `thunar` (+ `gvfs`, `gvfs-mtp`, `thunar-volman`) | File manager grafis ringan + automount USB/HP | `thunar` **[Sudah]**; `gvfs` / `gvfs-mtp` / `thunar-volman` **[Belum]** |
-| `brightnessctl` | Kontrol kecerahan layar laptop | **[Belum]** — |
-| `pavucontrol` | GUI pengatur audio PipeWire | **[Belum]** Dipanggil klik kanan volume di `i3blocks` |
-| `bluetui` | TUI pengatur Bluetooth | **[Belum]** Dipanggil klik kiri bluetooth di `i3blocks` |
+| `thunar` (+ `gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`) | File manager grafis ringan + automount USB/HP | **[Sudah]** Terpasang + tema Catppuccin Mocha |
+| `brightnessctl` | Kontrol kecerahan layar laptop | **[Sudah]** Terpasang + `i3blocks` & `i3` |
+| `pavucontrol` | GUI pengatur audio PipeWire | **[Sudah]** Terpasang (klik kanan volume `i3blocks`) |
+| `bluetui` | TUI pengatur Bluetooth | **[Sudah]** Terpasang (klik kiri bluetooth `i3blocks`) |
 
 ### C. Font & Tema
 | Paket | Fungsi | Status & Catatan |

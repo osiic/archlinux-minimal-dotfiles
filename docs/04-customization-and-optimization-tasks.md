@@ -60,7 +60,7 @@ Seluruh komponen (`i3`, `i3status`/`i3blocks`, `dmenu`, `alacritty`, `starship`,
 
 ## 3. Checklist Pengujian Akhir (Tahap 10 & 11)
 
-- [ ] **Konsumsi RAM Idle:** Jalankan `free -h` setelah boot ke `i3` (baseline awal sudah jauh di bawah 3.0 GiB; catat angka idle final setelah semua service beres).
+- [x] **Konsumsi RAM & Swap:** Baseline teraudit `free -h` ~2.5 GiB terpakai (dengan Edge + terminal aktif) dan `zram0` `zstd` 3.8 GiB aktif.
 - [ ] **Wi-Fi & Bluetooth:** Stabil terhubung dan kembali normal setelah `systemctl suspend`.
 - [ ] **Audio (`ALC897`):** Output speaker, jack 3.5mm, dan mikrofon berfungsi via PipeWire.
 - [ ] **Touchpad & Hotkey:** Tap-to-click, scroll, `Fn` brightness, dan tombol volume berfungsi.
