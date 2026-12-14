@@ -2,30 +2,45 @@
 set -euo pipefail
 
 # Toggle popup window dari i3blocks:
-# - Jika window sudah terbuka -> tutup (kill)
-# - Jika belum terbuka -> buka secara floating & terpusat
+# - Klik pertama -> buka popup secara floating & terpusat
+# - Klik kedua   -> tutup (kill) popup yang terbuka
 # Usage:
 #   toggle-popup tui <id> <cmd...>
-#   toggle-popup gui <i3_match> <cmd...>
+#   toggle-popup gui <class_regex> <cmd...>
 
 mode="$1"
 shift
+
+window_exists() {
+    local field="$1"
+    local pattern="$2"
+    i3-msg -t get_tree 2>/dev/null | python3 -c '
+import sys, json, re
+field, pattern = sys.argv[1], sys.argv[2]
+def walk(n):
+    wp = n.get("window_properties")
+    if wp and re.search(pattern, wp.get(field) or "", re.I):
+        return True
+    return any(walk(c) for c in n.get("nodes", []) + n.get("floating_nodes", []))
+sys.exit(0 if walk(json.load(sys.stdin)) else 1)
+' "$field" "$pattern"
+}
 
 case "$mode" in
     tui)
         id="$1"
         shift
-        if i3-msg -t get_tree 2>/dev/null | grep -q "\"instance\":\"bar_${id}\""; then
+        if window_exists "instance" "^bar_${id}$"; then
             i3-msg -q "[instance=\"^bar_${id}$\"] kill" >/dev/null 2>&1 || true
         else
             setsid -f alacritty --class "floating-tui,bar_${id}" -e "$@" >/dev/null 2>&1
         fi
         ;;
     gui)
-        match_regex="$1"
+        class_regex="$1"
         shift
-        if i3-msg -t get_tree 2>/dev/null | grep -qiE "\"class\":\"[^\"]*${match_regex}[^\"]*\""; then
-            i3-msg -q "[class=\"(?i)${match_regex}\"] kill" >/dev/null 2>&1 || true
+        if window_exists "class" "$class_regex"; then
+            i3-msg -q "[class=\"(?i)${class_regex}\"] kill" >/dev/null 2>&1 || true
         else
             setsid -f "$@" >/dev/null 2>&1
         fi

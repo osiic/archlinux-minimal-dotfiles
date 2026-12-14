@@ -29,6 +29,7 @@ stow_submodule() {
 # 1. Submodule flat (sub-repo standalone)
 stow_submodule "alacritty" "$HOME/.config/alacritty"
 stow_submodule "starship" "$HOME/.config"
+stow_submodule "dunst" "$HOME/.config/dunst"
 stow_submodule "vim" "$HOME"
 
 # 2. Daftar Stow package standar (ditambahkan bertahap di Langkah 3-5)
@@ -37,7 +38,6 @@ PACKAGES=(
     "xinit"
     "i3"
     "i3blocks"
-    "dunst"
     "btop"
     "fastfetch"
 )

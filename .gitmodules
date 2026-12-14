@@ -7,3 +7,6 @@
 [submodule "submodules/vim"]
 	path = submodules/vim
 	url = https://github.com/osiic/vim.git
+[submodule "submodules/dunst"]
+	path = submodules/dunst
+	url = https://github.com/osiic/dunst.git
