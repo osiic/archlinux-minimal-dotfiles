@@ -71,8 +71,10 @@ for_window [class="(?i)^thunar$"] floating enable, resize set 920 600, move posi
 floating_modifier $mod
 tiling_drag modifier titlebar
 
-# Start a terminal
+# Start a terminal, browser, & file manager
 bindsym $mod+Return exec alacritty
+bindsym $mod+b exec --no-startup-id microsoft-edge-stable
+bindsym $mod+e exec --no-startup-id thunar
 
 # Kill focused window
 bindsym $mod+Shift+q kill
@@ -120,10 +122,10 @@ bindsym $mod+Control+v split v
 # Fullscreen
 bindsym $mod+f fullscreen toggle
 
-# Container layout (stacked, tabbed, toggle split)
-bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
+# Container layout (Super+Ctrl+s/w/e -> stacked, tabbed, toggle split)
+bindsym $mod+Control+s layout stacking
+bindsym $mod+Control+w layout tabbed
+bindsym $mod+Control+e layout toggle split
 
 # Toggle tiling / floating
 bindsym $mod+Shift+space floating toggle

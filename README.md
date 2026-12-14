@@ -66,6 +66,8 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 | Shortcut | Aksi | Keterangan |
 | :--- | :--- | :--- |
 | `Super + Enter` | Buka terminal (`alacritty`) | — |
+| `Super + b` | Buka browser (`microsoft-edge-stable`) | Default browser |
+| `Super + e` | Buka file manager (`thunar`) | Floating & terpusat |
 | `Super + d` | Buka launcher (`dmenu`) | Ketik nama aplikasi lalu Enter |
 | `Super + v` | Buka riwayat clipboard (`dmenu`) | Simpan riwayat teks **&** gambar (`screenshot:` / `image:`) |
 | `Alt + Shift + s` | Menu screenshot (`maim` + `dmenu`) | Pilih Area/Layar Penuh → Clipboard saja atau File + Clipboard |
@@ -76,8 +78,8 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 | `Super + Shift + h / j / k / l` | Geser posisi window aktif | Bisa juga pakai `Shift` + panah |
 | `Super + Ctrl + h` | Split horizontal (kiri ↔ kanan) | Tentukan arah belah untuk window **berikutnya** |
 | `Super + Ctrl + v` | Split vertical (atas ↕ bawah) | Tentukan arah belah untuk window **berikutnya** |
-| `Super + e` | Toggle arah split | Membalik susunan window yang sudah ada (kiri-kanan ↔ atas-bawah) |
-| `Super + s` / `Super + w` | Layout `stacking` / `tabbed` | Mengubah container jadi bertumpuk / tab seperti browser |
+| `Super + Ctrl + e` | Toggle arah split | Membalik susunan window yang sudah ada (kiri-kanan ↔ atas-bawah) |
+| `Super + Ctrl + s` / `w` | Layout `stacking` / `tabbed` | Mengubah container jadi bertumpuk / tab seperti browser |
 | `Super + f` | Toggle fullscreen | Layar penuh untuk window aktif |
 | `Super + Shift + Space` | Toggle floating / tiling | Drag floating window pakai `Super + Klik Kiri` |
 | `Super + Space` | Ganti fokus tiling ↔ floating | — |
