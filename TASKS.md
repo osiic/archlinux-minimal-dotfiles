@@ -44,8 +44,8 @@ Detail teknis: [docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packa
 - [x] Install display server & window manager inti: `xorg-server`, `xorg-xinit`, `xorg-xinput`, `i3-wm`, `i3lock`, `i3status`, `dmenu`, `mesa`.
 - [ ] Install komponen desktop pelengkap yang masih belum terpasang:
   - [x] Status bar interaktif: `i3blocks` sudah terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam]`).
-  - [x] Utilitas status bar & screenshot terpasang: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `maim`, `xclip`.
-  - [ ] Paket pelengkap lain: `clipmenu` (untuk clipboard `Super+v`), `feh`, `intel-media-driver`.
+  - [x] Utilitas status bar, screenshot, & clipboard terpasang: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `maim`, `xclip`, `clipmenu`.
+  - [ ] Paket pelengkap lain: `feh`, `intel-media-driver`.
 - [x] Install aplikasi yang sudah dipakai saat ini: `alacritty`, `microsoft-edge-stable-bin` (pengganti `firefox`), `vim`, `btop`, `starship`, `tmux`, `paru`.
 - [ ] Install `neovim` *(jika tetap ingin menggunakan `nvim` selain `vim`)*.
 - [x] Install font: `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`.
@@ -72,7 +72,7 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [x] Pindahkan & adaptasi `~/.config/i3/config` ke `~/.dotfiles/i3/` (tema **Catppuccin Mocha**, `dmenu` Catppuccin Mocha, `wpctl` audio, tanpa `rofi`) dan sync via `stow`.
   - [ ] Touchpad & keyboard: siapkan `xorg/etc/X11/xorg.conf.d/30-touchpad.conf` (sudah di repo + `install.sh`; tinggal copy ke `/etc/X11/xorg.conf.d/30-touchpad.conf`), `00-keyboard.conf` (`us`, `terminate:ctrl_alt_bksp`) terverifikasi, dan fallback `xinput` di `i3/config` sudah dihapus.
   - [x] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*` + `modprobe/etc/modprobe.d/asus_wmi.conf`), suara (`wpctl`), dan status bar interaktif (`i3blocks` Catppuccin Mocha dengan aksi klik untuk `btop`, `bluetui`, `nmtui`, `pavucontrol`, `thunar`, `cal`+`dunst`, `power-profiles-daemon`).
-  - [ ] Screenshot (`maim` + `xclip` + `Alt+Shift+s` / `Print` sudah disiapkan), clipboard (`clipmenu` + `Super+v` sudah dikonfigurasi di `i3/config`; tinggal install `clipmenu`), & notifikasi (`dunst` tema **Catppuccin Mocha**).
+  - [ ] Screenshot (`maim` + `xclip` + `Alt+Shift+s` / `Print`), clipboard (`clipmenu` + `Super+v`), & notifikasi (`dunst` tema **Catppuccin Mocha**).
   - [ ] File manager (`thunar`) & config aman untuk Microsoft Edge / Antigravity (hanya flags/settings non-sensitif).
 - [x] **Langkah 5 — Editor & Monitor (`vim`, `btop`, `fastfetch`):**
   - [x] `vim` (`~/.vimrc`) sudah terpasang & tersinkron via submodule `osiic/vim`.

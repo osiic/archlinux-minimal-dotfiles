@@ -84,7 +84,7 @@ bindsym $mod+Shift+x exec --no-startup-id i3lock -c 1e1e2e
 bindsym $mod+d exec --no-startup-id dmenu_run -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'JetBrainsMono Nerd Font:size=10'
 
 # Clipboard history (clipmenud + Super+v via dmenu)
-exec_always --no-startup-id sh -c 'pgrep -x clipmenud >/dev/null || clipmenud >/dev/null 2>&1 &'
+exec_always --no-startup-id sh -c 'pgrep -f "/usr/bin/[c]lipmenud" >/dev/null || clipmenud >/dev/null 2>&1 &'
 bindsym $mod+v exec --no-startup-id CM_HISTLENGTH=15 clipmenu -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'JetBrainsMono Nerd Font:size=10'
 
 # Screenshot (Alt+Shift+s area selection, Print full screen -> ~/Pictures/Screenshots + clipboard)
