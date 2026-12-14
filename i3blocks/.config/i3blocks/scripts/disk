@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
+    if command -v thunar >/dev/null 2>&1; then
+        setsid -f thunar "$HOME" >/dev/null 2>&1
+    else
+        setsid -f alacritty --class floating-tui -e sh -c 'df -h; echo; read -rp "Tekan Enter untuk tutup..." _' >/dev/null 2>&1
+    fi
+fi
+
+avail=$(df -BG --output=avail / | awk 'NR==2 { gsub(/G/, "", $1); print $1 }')
+printf "󰉉 %s GiB\n󰉉 %sG\n#f5c2e7\n" "$avail" "$avail"

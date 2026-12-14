@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -t 6000 "Kalender" "$(cal)" >/dev/null 2>&1 || true
+    else
+        setsid -f alacritty --class floating-tui -e sh -c 'cal; echo; read -rp "Tekan Enter untuk tutup..." _' >/dev/null 2>&1
+    fi
+fi
+
+now="$(date '+%d %b %H:%M')"
+printf "󰥔 %s\n󰥔 %s\n#b4befe\n" "$now" "$now"

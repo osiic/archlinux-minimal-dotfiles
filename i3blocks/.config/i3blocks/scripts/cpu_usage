@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
+    setsid -f alacritty --class floating-tui -e btop >/dev/null 2>&1
+fi
+
+state_file="/tmp/i3blocks-cpu-${USER:-dev}"
+read -r _ user nice sys idle iowait irq softirq steal _ < /proc/stat
+total=$(( user + nice + sys + idle + iowait + irq + softirq + steal ))
+idle_all=$(( idle + iowait ))
+
+pct=0
+if [ -r "$state_file" ]; then
+    read -r prev_total prev_idle < "$state_file" || true
+    diff_total=$(( total - ${prev_total:-0} ))
+    diff_idle=$(( idle_all - ${prev_idle:-0} ))
+    if [ "$diff_total" -gt 0 ]; then
+        pct=$(( (100 * (diff_total - diff_idle)) / diff_total ))
+    fi
+fi
+printf '%s %s\n' "$total" "$idle_all" > "$state_file"
+
+color="#cba6f7"
+[ "$pct" -ge 50 ] && color="#fab387"
+[ "$pct" -ge 80 ] && color="#f38ba8"
+printf "󰍛 %d%%\n󰍛 %d%%\n%s\n" "$pct" "$pct" "$color"

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
+    setsid -f alacritty --class floating-tui -e btop >/dev/null 2>&1
+fi
+
+used_gib=$(awk '
+    /^MemTotal:/     { total=$2 }
+    /^MemAvailable:/ { avail=$2 }
+    END { printf "%.1f", (total - avail) / 1048576 }
+' /proc/meminfo)
+
+printf " %s GiB\n %sG\n#74c7ec\n" "$used_gib" "$used_gib"

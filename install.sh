@@ -59,7 +59,8 @@ CORE_PACKAGES=(
     git stow base-devel
     # Display server & i3 minimal
     xorg-server xorg-xinit xorg-xinput mesa brightnessctl
-    i3-wm i3status i3lock dmenu
+    i3-wm i3blocks i3lock dmenu dunst libnotify thunar
+    bluetui pavucontrol
     # Terminal, shell, editor, monitors
     alacritty starship vim btop fastfetch tmux
     # Audio & system
@@ -125,7 +126,7 @@ backup_existing_configs() {
         "$HOME/.config/alacritty/fonts.toml"
         "$HOME/.config/alacritty/themes"
         "$HOME/.config/i3"
-        "$HOME/.config/i3status"
+        "$HOME/.config/i3blocks"
         "$HOME/.config/btop"
         "$HOME/.config/fastfetch"
     )

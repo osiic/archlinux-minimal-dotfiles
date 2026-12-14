@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
+    setsid -f alacritty --class floating-tui -e nmtui >/dev/null 2>&1
+fi
+
+if ! command -v nmcli >/dev/null 2>&1; then
+    printf "󰖪 N/A\n󰖪 N/A\n#6c7086\n"
+    exit 0
+fi
+
+active="$(nmcli -t -f IN-USE,SSID,SIGNAL dev wifi list --rescan no 2>/dev/null | grep -m1 '^\*:' || true)"
+if [ -n "$active" ]; then
+    IFS=':' read -r _ ssid signal <<< "$active"
+    printf "󰖩 %s (%s%%)\n󰖩 %s\n#a6e3a1\n" "$ssid" "$signal" "$ssid"
+else
+    printf "󰖪 down\n󰖪 down\n#f38ba8\n"
+fi

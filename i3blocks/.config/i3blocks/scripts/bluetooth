@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v bluetoothctl >/dev/null 2>&1; then
+    printf "󰂲 N/A\n󰂲 N/A\n#6c7086\n"
+    exit 0
+fi
+
+case "${BLOCK_BUTTON:-0}" in
+    1)
+        if command -v bluetui >/dev/null 2>&1; then
+            setsid -f alacritty --class floating-tui -e bluetui >/dev/null 2>&1
+        else
+            setsid -f alacritty --class floating-tui -e bluetoothctl >/dev/null 2>&1
+        fi
+        ;;
+    3)
+        if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then
+            bluetoothctl power off >/dev/null 2>&1 || true
+        else
+            bluetoothctl power on >/dev/null 2>&1 || true
+        fi
+        ;;
+esac
+
+if bluetoothctl show 2>/dev/null | grep -q "Powered: yes"; then
+    dev="$(bluetoothctl devices Connected 2>/dev/null | head -n 1 | cut -d' ' -f3- || true)"
+    if [ -n "$dev" ]; then
+        printf "󰂱 %s\n󰂱 %s\n#a6e3a1\n" "$dev" "$dev"
+    else
+        printf "󰂯 on\n󰂯 on\n#89dceb\n"
+    fi
+else
+    printf "󰂲 off\n󰂲 off\n#6c7086\n"
+fi

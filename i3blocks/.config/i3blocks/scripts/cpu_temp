@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
+    setsid -f alacritty --class floating-tui -e btop >/dev/null 2>&1
+fi
+
+temp_path=""
+for preferred in x86_pkg_temp TCPU acpitz; do
+    for z in /sys/class/thermal/thermal_zone*; do
+        [ -r "$z/type" ] && [ -r "$z/temp" ] || continue
+        if [ "$(<"$z/type")" = "$preferred" ]; then
+            temp_path="$z/temp"
+            break 2
+        fi
+    done
+done
+[ -z "$temp_path" ] && [ -r /sys/class/thermal/thermal_zone0/temp ] && temp_path="/sys/class/thermal/thermal_zone0/temp"
+
+if [ -n "$temp_path" ] && [ -r "$temp_path" ]; then
+    raw=$(<"$temp_path")
+    deg=$(( raw / 1000 ))
+    color="#94e2d5"
+    [ "$deg" -ge 60 ] && color="#fab387"
+    [ "$deg" -ge 75 ] && color="#f38ba8"
+    printf " %d°C\n %d°C\n%s\n" "$deg" "$deg" "$color"
+else
+    printf " N/A\n N/A\n#6c7086\n"
+fi

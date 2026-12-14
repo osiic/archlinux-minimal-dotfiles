@@ -43,8 +43,8 @@ Detail teknis: [docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packa
 
 - [x] Install display server & window manager inti: `xorg-server`, `xorg-xinit`, `xorg-xinput`, `i3-wm`, `i3lock`, `i3status`, `dmenu`, `mesa`.
 - [ ] Install komponen desktop pelengkap yang masih belum terpasang:
-  - [ ] Status bar & session helper: `i3blocks` (jika ingin mengganti `i3status`), `xss-lock` (opsional auto-lock saat suspend).
-  - [ ] Utilitas GUI & sistem: `dunst`, `libnotify`, `maim`, `xclip`, `feh`, `thunar`, `brightnessctl`, `intel-media-driver` *(launcher tetap memakai `dmenu`, tanpa `rofi`)*.
+  - [x] Status bar interaktif: `i3blocks` sudah terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, wifi, baterai, jam]`).
+  - [ ] Utilitas GUI & sistem tambahan: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `maim`, `xclip`, `feh`, `intel-media-driver`.
 - [x] Install aplikasi yang sudah dipakai saat ini: `alacritty`, `microsoft-edge-stable-bin` (pengganti `firefox`), `vim`, `btop`, `starship`, `tmux`, `paru`.
 - [ ] Install `neovim` *(jika tetap ingin menggunakan `nvim` selain `vim`)*.
 - [x] Install font: `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`.
@@ -70,7 +70,7 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
 - [ ] **Langkah 4 — Desktop Core (`i3`, input, kecerahan, suara, screenshot, notifikasi, file manager):**
   - [x] Pindahkan & adaptasi `~/.config/i3/config` ke `~/.dotfiles/i3/` (tema **Catppuccin Mocha**, `dmenu` Catppuccin Mocha, `wpctl` audio, tanpa `rofi`) dan sync via `stow`.
   - [ ] Touchpad & keyboard: siapkan `xorg/etc/X11/xorg.conf.d/30-touchpad.conf` (sudah di repo + `install.sh`; tinggal copy ke `/etc/X11/xorg.conf.d/30-touchpad.conf`), `00-keyboard.conf` (`us`, `terminate:ctrl_alt_bksp`) terverifikasi, dan fallback `xinput` di `i3/config` sudah dihapus.
-  - [ ] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*` di `i3/config` + `modprobe/etc/modprobe.d/asus_wmi.conf` `fnlock_default=N` sudah disiapkan; tinggal install `brightnessctl` & copy `asus_wmi.conf`) & suara (`i3status` + `wpctl` sudah dikonfigurasi).
+  - [x] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*` + `modprobe/etc/modprobe.d/asus_wmi.conf`), suara (`wpctl`), dan status bar interaktif (`i3blocks` Catppuccin Mocha dengan aksi klik untuk `btop`, `bluetui`, `nmtui`, `pavucontrol`, `thunar`, `cal`+`dunst`, `power-profiles-daemon`).
   - [ ] Screenshot (`maim` + `xclip` + keybind `Print`) & notifikasi (`dunst` + `libnotify` tema **Catppuccin Mocha**).
   - [ ] File manager (`thunar`) & config aman untuk Microsoft Edge / Antigravity (hanya flags/settings non-sensitif).
 - [x] **Langkah 5 — Editor & Monitor (`vim`, `btop`, `fastfetch`):**

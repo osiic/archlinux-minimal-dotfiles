@@ -15,7 +15,7 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `mesa` | Driver userspace OpenGL/Vulkan Intel `i915` | **[Sudah]** Terpasang (wajib akselerasi GUI) |
 | `intel-media-driver` | Hardware video decoding (VA-API) Jasper Lake | **[Belum]** Meringankan CPU N4500 saat putar video |
 | `i3-wm` | Tiling window manager | **[Sudah]** Terpasang |
-| `i3status` / `i3blocks` | Status bar ringan | `i3status` **[Sudah]**; `i3blocks` **[Belum]** (opsional) |
+| `i3blocks` | Status bar ringan berbasis skrip (interaktif klik/scroll) | **[Sudah]** Terpasang & dikonfigurasi via Stow |
 | `i3lock` | Screen locker | **[Sudah]** Terpasang |
 | `xss-lock` | Auto-lock saat suspend / idle | **[Belum]** Opsional (saat ini manual lock via `$mod+Shift+x` `i3lock`) |
 | `dex` | XDG autostart | **[Belum]** Opsional (tidak dipakai agar sesi minimal) |
@@ -37,7 +37,8 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `feh` | Wallpaper setter & image viewer ringan | **[Belum]** — |
 | `thunar` | File manager grafis ringan | **[Belum]** Tambah `gvfs` hanya jika butuh automount USB |
 | `brightnessctl` | Kontrol kecerahan layar laptop | **[Belum]** — |
-| `pavucontrol` | GUI pengatur audio PipeWire (opsional) | **[Belum]** Alternatif CLI: `wpctl` |
+| `pavucontrol` | GUI pengatur audio PipeWire | **[Belum]** Dipanggil klik kanan volume di `i3blocks` |
+| `bluetui` | TUI pengatur Bluetooth | **[Belum]** Dipanggil klik kiri bluetooth di `i3blocks` |
 
 ### C. Font & Tema
 | Paket | Fungsi | Status & Catatan |

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if command -v brightnessctl >/dev/null 2>&1; then
+    case "${BLOCK_BUTTON:-0}" in
+        4) brightnessctl set +5% >/dev/null 2>&1 ;;
+        5) brightnessctl set 5%- >/dev/null 2>&1 ;;
+    esac
+fi
+
+for bl_dir in /sys/class/backlight/*; do
+    [ -d "$bl_dir" ] || continue
+    if [ -r "$bl_dir/brightness" ] && [ -r "$bl_dir/max_brightness" ]; then
+        cur=$(<"$bl_dir/brightness")
+        max=$(<"$bl_dir/max_brightness")
+        if [ "${max:-0}" -gt 0 ]; then
+            pct=$(( (cur * 100 + max / 2) / max ))
+            if [ "${BLOCK_BUTTON:-0}" -eq 1 ] && command -v notify-send >/dev/null 2>&1; then
+                notify-send -t 1500 "Kecerahan Layar" "${pct}%" >/dev/null 2>&1 || true
+            fi
+            printf "󰃠 %d%%\n󰃠 %d%%\n#f9e2af\n" "$pct" "$pct"
+            exit 0
+        fi
+    fi
+done
+
+printf "󰃠 N/A\n󰃠 N/A\n#6c7086\n"

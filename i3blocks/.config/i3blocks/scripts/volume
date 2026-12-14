@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${BLOCK_BUTTON:-0}" in
+    1) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle >/dev/null 2>&1 || true ;;
+    3)
+        if command -v pavucontrol >/dev/null 2>&1; then
+            setsid -f pavucontrol >/dev/null 2>&1
+        fi
+        ;;
+    4) wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ >/dev/null 2>&1 || true ;;
+    5) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- >/dev/null 2>&1 || true ;;
+esac
+
+line="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null || true)"
+if [ -z "$line" ]; then
+    printf " N/A\n N/A\n#6c7086\n"
+    exit 0
+fi
+
+pct="$(awk '{ printf "%d", ($2 * 100) + 0.5 }' <<< "$line")"
+if [[ "$line" == *"[MUTED]"* ]]; then
+    printf " muted (%d%%)\n %d%%\n#fab387\n" "$pct" "$pct"
+else
+    printf " %d%%\n %d%%\n#89b4fa\n" "$pct" "$pct"
+fi

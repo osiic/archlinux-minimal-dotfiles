@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+get_profile() {
+    busctl get-property org.freedesktop.UPower.PowerProfiles \
+        /org/freedesktop/UPower/PowerProfiles \
+        org.freedesktop.UPower.PowerProfiles ActiveProfile 2>/dev/null \
+        | awk -F'"' '{ print $2 }' || true
+}
+
+if [ "${BLOCK_BUTTON:-0}" -eq 1 ]; then
+    cur_prof="$(get_profile)"
+    case "$cur_prof" in
+        power-saver) next_prof="balanced" ;;
+        balanced)    next_prof="performance" ;;
+        *)           next_prof="power-saver" ;;
+    esac
+    busctl set-property org.freedesktop.UPower.PowerProfiles \
+        /org/freedesktop/UPower/PowerProfiles \
+        org.freedesktop.UPower.PowerProfiles ActiveProfile s "$next_prof" 2>/dev/null || true
+    cur_prof="$(get_profile)"
+    if [ -n "$cur_prof" ] && command -v notify-send >/dev/null 2>&1; then
+        notify-send -t 2000 "Power Profile" "$cur_prof" >/dev/null 2>&1 || true
+    fi
+fi
+
+for bat in /sys/class/power_supply/BAT*; do
+    [ -d "$bat" ] || continue
+    cap=""
+    [ -r "$bat/capacity" ] && cap="$(<"$bat/capacity")"
+    status="$(cat "$bat/status" 2>/dev/null || echo "Unknown")"
+    if [ -n "$cap" ] && [ "$cap" -gt 0 ] 2>/dev/null; then
+        color="#f5e0dc"
+        icon="󰁹"
+        if [ "$status" = "Charging" ]; then
+            icon="󰂄"
+            color="#a6e3a1"
+        elif [ "$cap" -le 15 ]; then
+            icon="󰂃"
+            color="#f38ba8"
+        fi
+        printf "%s %s%%\n%s %s%%\n%s\n" "$icon" "$cap" "$icon" "$cap" "$color"
+        exit 0
+    fi
+done
+
+prof="$(get_profile)"
+if [ -n "$prof" ]; then
+    printf "󰚥 AC (%s)\n󰚥 AC\n#f5e0dc\n" "$prof"
+else
+    printf "󰚥 AC\n󰚥 AC\n#f5e0dc\n"
+fi
