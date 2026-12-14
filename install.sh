@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
 # Unified Arch Linux minimal dotfiles installer (no SSH required).
-# Usage:
-#   git clone --recursive https://github.com/osiic/archlinux-minimal-dotfiles.git ~/.dotfiles
-#   cd ~/.dotfiles && ./install.sh
+#
+# One-line install (with or without git installed):
+#   bash <(curl -fsSL https://raw.githubusercontent.com/osiic/archlinux-minimal-dotfiles/main/install.sh)
+#
+# Or clone first:
+#   git clone --recursive https://github.com/osiic/archlinux-minimal-dotfiles.git ~/.dotfiles && ~/.dotfiles/install.sh
 #
 # Options:
 #   --sync-only   Skip package installation; only init submodules, backup, and run sync.sh
-#   --no-aur      Skip optional AUR packages (e.g. paru / microsoft-edge-stable-bin)
+#   --no-aur      Skip optional AUR packages (paru-bin / microsoft-edge-stable-bin / antigravity-cli)
 #   -h, --help    Show help
 
 set -euo pipefail
 
-DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_URL="${DOTFILES_REPO_URL:-https://github.com/osiic/archlinux-minimal-dotfiles.git}"
+DEFAULT_DOTFILES_DIR="$HOME/.dotfiles"
 BACKUP_DIR="$HOME/.dotfiles_backup_$(date +%Y%m%d_%H%M%S)"
 SYNC_ONLY=false
 NO_AUR=false
@@ -26,7 +30,7 @@ Usage: install.sh [OPTIONS]
 
 Options:
   --sync-only   Skip package installation; only init submodules, backup, and stow
-  --no-aur      Skip optional AUR packages (paru / microsoft-edge-stable-bin)
+  --no-aur      Skip optional AUR packages (paru / microsoft-edge-stable-bin / antigravity-cli)
   -h, --help    Show this help message
 EOF
             exit 0
@@ -56,16 +60,16 @@ run_priv() {
 
 CORE_PACKAGES=(
     # Core & Stow
-    git stow base-devel xdg-utils
+    git stow base-devel xdg-utils python
     # Display server & i3 minimal
     xorg-server xorg-xinit xorg-xinput mesa intel-media-driver brightnessctl
     i3-wm i3blocks i3lock dmenu clipmenu maim xclip dunst libnotify
     thunar gvfs gvfs-mtp thunar-volman tumbler bluetui pavucontrol
     # Terminal, shell, editor, monitors
     alacritty starship vim btop fastfetch tmux
-    # Audio & system
+    # Audio, network, bluetooth, power
     pipewire pipewire-pulse pipewire-alsa wireplumber
-    networkmanager zram-generator power-profiles-daemon
+    networkmanager bluez bluez-utils zram-generator power-profiles-daemon
     # Fonts
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji
 )
@@ -74,6 +78,38 @@ AUR_PACKAGES=(
     microsoft-edge-stable-bin
     antigravity-cli
 )
+
+resolve_dotfiles_dir() {
+    if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+        local candidate
+        candidate="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+        if [ -f "$candidate/sync.sh" ]; then
+            DOTFILES_DIR="$candidate"
+            return 0
+        fi
+    fi
+
+    if ! command -v pacman >/dev/null 2>&1; then
+        err "pacman not found. This installer targets Arch Linux."
+        exit 1
+    fi
+
+    if ! command -v git >/dev/null 2>&1; then
+        log "Installing git to clone dotfiles..."
+        run_priv pacman -S --needed --noconfirm git
+    fi
+
+    DOTFILES_DIR="$DEFAULT_DOTFILES_DIR"
+    if [ ! -d "$DOTFILES_DIR/.git" ]; then
+        if [ -e "$DOTFILES_DIR" ]; then
+            local bkp="${DOTFILES_DIR}.backup.$(date +%Y%m%d-%H%M%S)"
+            warn "Backing up existing $DOTFILES_DIR -> $bkp"
+            mv "$DOTFILES_DIR" "$bkp"
+        fi
+        log "Cloning dotfiles (with submodules) to $DOTFILES_DIR..."
+        git clone --recursive "$REPO_URL" "$DOTFILES_DIR"
+    fi
+}
 
 install_core_packages() {
     if ! command -v pacman >/dev/null 2>&1; then
@@ -98,9 +134,13 @@ ensure_paru() {
     log "Bootstrapping paru-bin from AUR..."
     local tmp_dir
     tmp_dir="$(mktemp -d /tmp/paru-bin.XXXXXX)"
-    trap 'rm -rf "$tmp_dir"' RETURN
-    git clone --depth 1 https://aur.archlinux.org/paru-bin.git "$tmp_dir/paru-bin"
-    (cd "$tmp_dir/paru-bin" && makepkg -si --noconfirm)
+    if git clone --depth 1 https://aur.archlinux.org/paru-bin.git "$tmp_dir/paru-bin" \
+        && (cd "$tmp_dir/paru-bin" && makepkg -si --noconfirm); then
+        rm -rf "$tmp_dir"
+        return 0
+    fi
+    rm -rf "$tmp_dir"
+    return 1
 }
 
 install_aur_packages() {
@@ -170,16 +210,25 @@ install_system_configs() {
         run_priv install -Dm644 "$touchpad_src" /etc/X11/xorg.conf.d/30-touchpad.conf
     fi
 
+    local zram_src="$DOTFILES_DIR/zram/etc/systemd/zram-generator.conf"
+    if [ -f "$zram_src" ] && [ ! -f /etc/systemd/zram-generator.conf ]; then
+        log "Installing zram config to /etc/systemd/zram-generator.conf..."
+        run_priv install -Dm644 "$zram_src" /etc/systemd/zram-generator.conf
+    fi
+
     local asus_src="$DOTFILES_DIR/modprobe/etc/modprobe.d/asus_wmi.conf"
     if [ -d /sys/devices/platform/asus-nb-wmi ] && [ -f "$asus_src" ]; then
-        log "Installing ASUS Fn-Lock config to /etc/modprobe.d/asus_wmi.conf..."
-        run_priv install -Dm644 "$asus_src" /etc/modprobe.d/asus_wmi.conf
+        if [ ! -f /etc/modprobe.d/asus_wmi.conf ] || ! cmp -s "$asus_src" /etc/modprobe.d/asus_wmi.conf; then
+            log "Installing ASUS Fn-Lock config to /etc/modprobe.d/asus_wmi.conf..."
+            run_priv install -Dm644 "$asus_src" /etc/modprobe.d/asus_wmi.conf
+            run_priv mkinitcpio -P || warn "Run 'sudo mkinitcpio -P' manually for ASUS Fn-Lock."
+        fi
     fi
 }
 
 enable_services() {
     log "Enabling core system & user services..."
-    for svc in NetworkManager power-profiles-daemon; do
+    for svc in NetworkManager bluetooth power-profiles-daemon; do
         if systemctl list-unit-files "${svc}.service" >/dev/null 2>&1; then
             run_priv systemctl enable --now "${svc}.service" || true
         fi
@@ -198,6 +247,8 @@ enable_services() {
 }
 
 main() {
+    resolve_dotfiles_dir
+
     if [ "$SYNC_ONLY" = false ]; then
         install_core_packages
         install_aur_packages
@@ -205,7 +256,7 @@ main() {
 
     init_submodules
     backup_existing_configs
-    mkdir -p "$HOME/.vim/undo"
+    mkdir -p "$HOME/.vim/undo" "$HOME/.cache/clipmenu" "$HOME/.cache/clip-images" "$HOME/Pictures/Screenshots"
 
     log "Syncing dotfiles via GNU Stow..."
     bash "$DOTFILES_DIR/sync.sh"
@@ -215,7 +266,7 @@ main() {
         enable_services
     fi
 
-    ok "Setup complete! Reload bash ('source ~/.bashrc') or i3 ('\$mod+Shift+r')."
+    ok "Setup complete! Start i3 with 'startx' or reload ('source ~/.bashrc' / '\$mod+Shift+r')."
 }
 
 main "$@"

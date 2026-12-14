@@ -50,11 +50,23 @@ Repo ini terletak di `~/.dotfiles` dan dikelola secara modular dengan **GNU Stow
 
 ## Quick Start (Mesin Arch Linux Baru)
 
+**One-liner langsung (otomatis install `git`, clone repo + submodules, install paket & AUR, lalu Stow):**
+
 ```bash
-git clone --recursive https://github.com/osiic/archlinux-minimal-dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-./install.sh          # install paket + init submodules + backup + stow
-./install.sh --sync-only  # hanya sync symlink tanpa install paket
+bash <(curl -fsSL https://raw.githubusercontent.com/osiic/archlinux-minimal-dotfiles/main/install.sh)
+```
+
+Atau clone manual terlebih dahulu:
+
+```bash
+git clone --recursive https://github.com/osiic/archlinux-minimal-dotfiles.git ~/.dotfiles && ~/.dotfiles/install.sh
+```
+
+Opsi tambahan:
+
+```bash
+~/.dotfiles/install.sh --no-aur     # lewati paket AUR (Edge & antigravity-cli)
+~/.dotfiles/install.sh --sync-only  # hanya sync symlink tanpa install paket
 ```
 
 ---
