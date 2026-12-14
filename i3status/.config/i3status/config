@@ -4,13 +4,14 @@ general {
     output_format = "i3bar"
     colors = true
     color_good = "#a6e3a1"
-    color_degraded = "#f9e2af"
+    color_degraded = "#fab387"
     color_bad = "#f38ba8"
     interval = 5
 }
 
 order += "wireless _first_"
 order += "volume master"
+order += "cpu_usage"
 order += "memory"
 order += "disk /"
 order += "battery all"
@@ -25,6 +26,12 @@ volume master {
     format = " %volume"
     format_muted = " muted (%volume)"
     device = "pulse"
+}
+
+cpu_usage {
+    format = "󰍛 %usage"
+    max_threshold = 80
+    degraded_threshold = 50
 }
 
 memory {
