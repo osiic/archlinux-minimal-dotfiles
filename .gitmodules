@@ -1,0 +1,6 @@
+[submodule "submodules/alacritty"]
+	path = submodules/alacritty
+	url = https://github.com/osiic/alacritty.git
+[submodule "submodules/starship"]
+	path = submodules/starship
+	url = https://github.com/osiic/starship.git

@@ -1,0 +1,9 @@
+# Editor / OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local environment secrets (never commit tokens or private keys)
+.env
+*.local

@@ -7,37 +7,41 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 ## 1. Daftar Paket Minimal (Official Arch Repos)
 
 ### A. Display Server, GPU, & Window Manager
-| Paket | Fungsi | Catatan |
+| Paket | Fungsi | Status & Catatan |
 | :--- | :--- | :--- |
-| `xorg-server` | Display server X11 | — |
-| `xorg-xinit` | Menjalankan sesi `startx` (`~/.xinitrc`) | Tanpa Display Manager berat |
-| `xorg-xinput` | Pengaturan touchpad/input runtime | — |
-| `mesa` | Driver userspace OpenGL/Vulkan Intel `i915` | Wajib untuk akselerasi GUI & Firefox |
-| `intel-media-driver` | Hardware video decoding (VA-API) Jasper Lake | Meringankan CPU N4500 saat putar video |
-| `i3-wm` | Tiling window manager | Ringan, stabil |
-| `i3blocks` | Status bar ringan berbasis skrip | — |
-| `i3lock` | Screen locker | — |
-| `xss-lock` | Auto-lock saat suspend / idle | — |
-| `dex` | XDG autostart (opsional jika diperlukan) | — |
+| `xorg-server` | Display server X11 | **[Sudah]** Terpasang |
+| `xorg-xinit` | Menjalankan sesi `startx` (`~/.xinitrc`) | **[Sudah]** Terpasang |
+| `xorg-xinput` | Pengaturan touchpad/input runtime | **[Sudah]** Terpasang |
+| `mesa` | Driver userspace OpenGL/Vulkan Intel `i915` | **[Sudah]** Terpasang (wajib akselerasi GUI) |
+| `intel-media-driver` | Hardware video decoding (VA-API) Jasper Lake | **[Belum]** Meringankan CPU N4500 saat putar video |
+| `i3-wm` | Tiling window manager | **[Sudah]** Terpasang |
+| `i3status` / `i3blocks` | Status bar ringan | `i3status` **[Sudah]**; `i3blocks` **[Belum]** (opsional) |
+| `i3lock` | Screen locker | **[Sudah]** Terpasang |
+| `xss-lock` | Auto-lock saat suspend / idle | **[Belum]** Dipanggil di `i3/config`, perlu dipasang atau dihapus |
+| `dex` | XDG autostart | **[Belum]** Dipanggil di `i3/config`, perlu dipasang atau dihapus |
 
-### B. Aplikasi Inti & Utilitas
-| Paket | Fungsi | Catatan |
+### B. Aplikasi Inti, Editor, & Utilitas
+| Paket | Fungsi | Status & Catatan |
 | :--- | :--- | :--- |
-| `alacritty` | Terminal emulator (GPU-accelerated) | Menggantikan `kitty` |
-| `rofi` | Application launcher & power menu | — |
-| `dunst` | Notification daemon ringan | — |
-| `libnotify` | Utilitas `notify-send` untuk `dunst` | — |
-| `feh` | Wallpaper setter & image viewer ringan | — |
-| `thunar` | File manager grafis ringan | Tambah `gvfs` hanya jika butuh automount USB |
-| `firefox` | Web browser utama | — |
-| `brightnessctl` | Kontrol kecerahan layar laptop | — |
-| `pavucontrol` | GUI pengatur audio PipeWire (opsional) | Alternatif CLI: `wpctl` |
+| `alacritty` | Terminal emulator (GPU-accelerated) | **[Sudah]** Terpasang + ada sub-repo `osiic/alacritty` |
+| `microsoft-edge-stable-bin` | Web browser utama (AUR via `paru`) | **[Sudah]** Terpasang (menggantikan `firefox`) |
+| `vim` | Text editor terminal utama | **[Sudah]** Terpasang (konfigurasi `~/.vimrc` belum ada) |
+| `neovim` (`nvim`) | Text editor modern | **[Belum]** Rencana di-config & di-sync ke dotfiles |
+| `btop` | System resource monitor | **[Sudah]** Terpasang (konfigurasi masih default) |
+| `starship` | Shell prompt cepat & modular | **[Sudah]** Terpasang + ada sub-repo `osiic/starship` (belum aktif di `.bashrc`) |
+| `rofi` | Application launcher & power menu | **[Belum]** Saat ini masih pakai `dmenu` |
+| `dunst` | Notification daemon ringan | **[Belum]** — |
+| `libnotify` | Utilitas `notify-send` untuk `dunst` | **[Belum]** — |
+| `feh` | Wallpaper setter & image viewer ringan | **[Belum]** — |
+| `thunar` | File manager grafis ringan | **[Belum]** Tambah `gvfs` hanya jika butuh automount USB |
+| `brightnessctl` | Kontrol kecerahan layar laptop | **[Belum]** — |
+| `pavucontrol` | GUI pengatur audio PipeWire (opsional) | **[Belum]** Alternatif CLI: `wpctl` |
 
 ### C. Font & Tema
-| Paket | Fungsi | Catatan |
+| Paket | Fungsi | Status & Catatan |
 | :--- | :--- | :--- |
-| `ttf-jetbrains-mono-nerd` | Font utama terminal, bar, & UI | Mencakup ikon Nerd Font |
-| `noto-fonts` | Fallback font web (Firefox / Google Docs) | Agar teks tidak kotak-kotak |
+| `ttf-jetbrains-mono-nerd` | Font utama terminal, bar, & UI | **[Sudah]** Terpasang |
+| `noto-fonts` (+ `cjk` / `emoji`) | Fallback font web (Edge / Google Docs) | **[Sudah]** Terpasang |
 
 > **Display Manager (Opsional):**
 > Untuk konsumsi RAM paling rendah, jalankan `startx` langsung dari tty atau auto-login tty. Jika teman membutuhkan layar login grafis, gunakan `ly` (TUI display manager sangat ringan) — hindari GDM/SDDM/LightDM+Webkit.
@@ -55,10 +59,10 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `feh` | **Pertahankan** | Wallpaper ringan |
 | `picom` | **Opsional (Tunda)** | Jangan dipasang dulu; hanya pasang jika terjadi *screen tearing* di N4500 |
 | `redshift` | **Buang** | Kurangi background process jika tidak diminta |
-| `starship` | **Opsional (Tunda)** | Prompt `bash` standar jauh lebih ringan dan cepat |
+| `starship` | **Dipakai (Sub-repo)** | Sudah terpasang dan punya repo `osiic/starship` |
 | `nnn` | **Ganti → `thunar`** | Pengguna lebih nyaman dengan file manager grafis ringan |
 | `flameshot` | **Opsional** | Pasang hanya jika butuh screenshot anotasi; alternatif lebih ringan: `maim` + `xclip` |
-| `zathura` | **Opsional** | Pasang hanya jika tidak ingin membaca PDF langsung di Firefox |
+| `zathura` | **Opsional** | Pasang hanya jika tidak ingin membaca PDF langsung di browser (Edge) |
 | `sysmaintenance.sh` | **Buang** | Gunakan manajemen paket manual/terkontrol agar aman |
 
 ---

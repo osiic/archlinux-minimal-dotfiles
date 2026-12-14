@@ -2,6 +2,10 @@
 
 Acuan utama: [ArchWiki — Installation guide](https://wiki.archlinux.org/title/Installation_guide).
 
+> **Status Aktual di Sistem:**
+> - **Sudah selesai:** Base Arch (`nvme0n1p6` `/`, `nvme0n1p4` `/boot`), `Asia/Jakarta`, `en_US.UTF-8`, user `developer` (`wheel`), `NetworkManager`, `zram-generator` (`zstd` 3.8G), `PipeWire` (`pipewire`, `pipewire-pulse`, `pipewire-alsa`, `wireplumber`), `bluez` (`bluetooth.service`), dan `power-profiles-daemon`.
+> - **Belum selesai:** `os-prober` & `GRUB_DISABLE_OS_PROBER=false` di `/etc/default/grub` (jika ingin mendeteksi Windows Boot Manager di menu GRUB).
+
 ---
 
 ## 1. Persiapan di Arch Live ISO

@@ -1,4 +1,4 @@
-# 04 — Kustomisasi Rose Pine, Optimasi, & Pengujian Akhir (Tahap 7–11)
+# 04 — Kustomisasi Tema, Sinkronisasi Dotfiles, Optimasi, & Pengujian Akhir (Tahap 7–11)
 
 ---
 
@@ -23,25 +23,20 @@ Hal-hal yang wajib disesuaikan dari referensi `kurealnum/dotfiles`:
    - `XF86AudioMute`: `wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle`
    - `XF86AudioMicMute`: `wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle`
 5. Pertahankan `XF86MonBrightnessUp` & `XF86MonBrightnessDown` dengan `brightnessctl`.
-6. Terapkan palet warna **Rose Pine** pada border window `i3` dan `bar {}`.
+6. Terapkan palet warna **Catppuccin Mocha** pada border window `i3` dan `bar {}`.
+7. Hapus `xinput set-prop 10 304 1` hardcoded setelah `/etc/X11/xorg.conf.d/30-touchpad.conf` aktif.
 
-### C. Skema Warna Rose Pine (Main Palette)
-Gunakan palet resmi Rose Pine secara konsisten di `i3`, `i3blocks`, `alacritty.toml`, `rofi`, dan `dunst`:
-- **Base:** `#191724`
-- **Surface:** `#1f1d2e`
-- **Overlay:** `#26233a`
-- **Muted:** `#6e6a86`
-- **Text:** `#e0def4`
-- **Love:** `#eb6f92`
-- **Gold:** `#f6c177`
-- **Rose:** `#ebbcba`
-- **Pine:** `#31748f`
-- **Foam:** `#9ccfd8`
-- **Iris:** `#c4a7e7`
+### C. Skema Warna Utama: Catppuccin Mocha
+Seluruh komponen (`i3`, `i3status`/`i3blocks`, `alacritty`, `starship`, `rofi`, `dunst`, `btop`, `vim`/`nvim`) diseragamkan memakai **Catppuccin Mocha**:
+- **Base / Mantle / Crust:** `#1e1e2e` / `#181825` / `#11111b`
+- **Surface0 / Surface1 / Overlay0:** `#313244` / `#45475a` / `#6c7086`
+- **Text / Subtext0:** `#cdd6f4` / `#a6adc8`
+- **Red / Peach / Yellow / Green / Teal / Blue / Mauve / Lavender:** `#f38ba8` / `#fab387` / `#f9e2af` / `#a6e3a1` / `#94e2d5` / `#89b4fa` / `#cba6f7` / `#b4befe`
 
-### D. `alacritty` (`~/.config/alacritty/alacritty.toml`)
-- Gunakan font `JetBrainsMono Nerd Font` ukuran `10.5` atau `11`.
-- Matikan efek transparansi/blur agar ringan di Intel UHD Graphics Jasper Lake.
+### D. Arsitektur Modular (`~/.dotfiles` + GNU Stow + Submodules)
+- **General & Tanpa Dependensi SSH:** `~/.dotfiles` memakai URL HTTPS untuk submodules agar bisa di-clone dan dipakai siapa saja tanpa SSH key maupun repo private. (Setup `~/.ssh` pribadi & Git identity tetap dikelola terpisah oleh masing-masing pengguna.)
+- **Submodules (`~/.dotfiles/submodules/`):** `osiic/alacritty`, `osiic/starship` (serta `nvim` jika dipisah ke repo tersendiri), di-symlink dengan `stow` dan filter `--ignore`.
+- **Stow Packages (`~/.dotfiles/<pkg>/`):** `bash`, `xinit`, `i3`, `btop`, `vim`, `nvim`, `rofi`, `dunst`.
 
 ---
 
@@ -57,17 +52,17 @@ Gunakan palet resmi Rose Pine secara konsisten di `i3`, `i3blocks`, `alacritty.t
      options rtw88_pci disable_aspm=y
      ```
      *(Hanya terapkan jika memang terbukti ada masalah stabilitas saat pengujian.)*
-3. **Optimasi Firefox untuk Celeron N4500 (2C/2T):**
+3. **Optimasi Microsoft Edge untuk Celeron N4500 (2C/2T):**
    - Pastikan hardware video acceleration VA-API aktif (`intel-media-driver`).
-   - Hindari ekstensi browser yang berlebihan.
+   - Hindari ekstensi browser dan tab background yang berlebihan.
 
 ---
 
 ## 3. Checklist Pengujian Akhir (Tahap 10 & 11)
 
-- [ ] **Konsumsi RAM Idle:** Jalankan `free -h` setelah boot ke `i3` (target jauh lebih rendah dari ~3.0 GiB baseline Mint XFCE).
+- [ ] **Konsumsi RAM Idle:** Jalankan `free -h` setelah boot ke `i3` (baseline awal sudah jauh di bawah 3.0 GiB; catat angka idle final setelah semua service beres).
 - [ ] **Wi-Fi & Bluetooth:** Stabil terhubung dan kembali normal setelah `systemctl suspend`.
 - [ ] **Audio (`ALC897`):** Output speaker, jack 3.5mm, dan mikrofon berfungsi via PipeWire.
 - [ ] **Touchpad & Hotkey:** Tap-to-click, scroll, `Fn` brightness, dan tombol volume berfungsi.
 - [ ] **Suspend (`deep`):** Tutup lid / `systemctl suspend` masuk ke S3 sleep dan bangun dengan mulus.
-- [ ] **Dual-Boot:** Pastikan Windows Boot Manager masih bisa di-boot dari GRUB tanpa kendala.
+- [ ] **Dual-Boot:** Pastikan Windows Boot Manager masih bisa di-boot (lewat UEFI boot menu atau GRUB setelah `os-prober` aktif).

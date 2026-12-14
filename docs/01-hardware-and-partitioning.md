@@ -4,24 +4,26 @@ Dokumen ini mencatat kondisi aktual `nvme0n1` pada **ASUS VivoBook X415KA** sebe
 
 ---
 
-## 1. Layout Disk Aktual (`KINGSTON OM8PDP3256B-AB1` — 238.5 GiB)
+## 1. Layout Disk Aktual (`nvme0n1` — 238.5 GiB)
 
-| Partisi | Ukuran | Filesystem | Status / Fungsi | Tindakan Saat Instalasi |
+> **Catatan Status:** Arch Linux sudah terpasang dengan membuat ESP terpisah `500M` (`nvme0n1p4`) yang di-mount ke `/boot`, sehingga ESP Windows `100M` (`nvme0n1p1`) tetap aman tidak tersentuh.
+
+| Partisi | Ukuran | Filesystem | Status / Fungsi Aktual | Catatan |
 | :--- | :--- | :--- | :--- | :--- |
-| `/dev/nvme0n1p1` | `100M` | `vfat` (FAT32) | EFI System Partition (ESP) Windows (terpakai `37M`, sisa **`60M`**) | **JANGAN DIFORMAT.** Mount ke `/mnt/efi`. |
-| `/dev/nvme0n1p2` | `16M` | — | Microsoft Reserved Partition (MSR) | **JANGAN DISENTUH.** |
-| `/dev/nvme0n1p3` | `150G` | `ntfs` | Partisi Windows | **JANGAN DISENTUH.** |
-| `/dev/nvme0n1p4` | `87.7G` | `ext4` | Partisi Linux Mint lama | **FORMAT (`mkfs.ext4`)** sebagai `/` Arch Linux. |
-| `/dev/nvme0n1p5` | `642M` | `ntfs` | Windows Recovery Partition | **JANGAN DISENTUH.** |
+| `/dev/nvme0n1p1` | `100M` | `vfat` (FAT32) | EFI System Partition (ESP) Windows (`Boot0000`) | **Tidak disentuh.** |
+| `/dev/nvme0n1p2` | `16M` | — | Microsoft Reserved Partition (MSR) | **Tidak disentuh.** |
+| `/dev/nvme0n1p3` | `150G` | `ntfs` | Partisi Windows | **Tidak disentuh.** |
+| `/dev/nvme0n1p4` | `500M` | `vfat` (FAT32) | EFI System Partition Arch (`Boot0004`, sisa `414.7M`) | Mount di `/boot`. |
+| `/dev/nvme0n1p5` | `642M` | `ntfs` | Windows Recovery Partition | **Tidak disentuh.** |
+| `/dev/nvme0n1p6` | `80G` | `ext4` | Root `/` Arch Linux | Terpakai ~9% (`67.4G` tersedia). |
+| `/dev/nvme0n1p7` | `7.2G` | `swap` | Linux Swap Partition | Aktif bersama `zram0` (`3.8G`). |
 
 ---
 
-## 2. Alasan Teknis Menggunakan GRUB + Mount `/efi`
+## 2. Catatan Bootloader (`/boot` Terpisah vs ESP Windows `100M`)
 
-Karena ESP bawaan Windows (`nvme0n1p1`) hanya berukuran **100 MiB** dengan sisa ruang **~60 MiB**:
-- Jika memakai `systemd-boot` atau me-mount ESP langsung ke `/boot`, file `vmlinuz-linux` + `initramfs-linux.img` + `initramfs-linux-fallback.img` + `intel-ucode.img` akan melebihi `60 MiB` dan gagal update kernel.
-- Dengan me-mount `nvme0n1p1` ke **`/efi`** dan memakai **GRUB**, folder `/boot` (kernel & initramfs) tetap berada di partisi `/` (`nvme0n1p4`, `87.7G`). Di dalam ESP `/efi` hanya tersimpan binary GRUB (`grubx64.efi`, < 1 MiB) bersama Windows Boot Manager.
-- Pastikan membersihkan folder sisa distro lama di `/efi/EFI/` (misalnya `ubuntu` atau `linuxmint`) hanya setelah yakin tidak terpakai dan tanpa menyentuh `/efi/EFI/Microsoft` atau `/efi/EFI/Boot`.
+- Pada rencana awal, ESP Windows (`nvme0n1p1`, `100M`) akan di-mount ke `/efi`. Pada instalasi aktual, dibuat ESP tersendiri **`500M` (`nvme0n1p4`)** yang di-mount ke **`/boot`**, sehingga ruang untuk kernel + initramfs + microcode lega (`414.7M` free).
+- **Yang masih perlu dicek (jika ingin menu Windows di GRUB):** paket `os-prober` belum terpasang dan `GRUB_DISABLE_OS_PROBER=false` di `/etc/default/grub` masih dikomentari. Saat ini dual-boot Windows tetap ada di UEFI (`Boot0000* Windows Boot Manager`).
 
 ---
 

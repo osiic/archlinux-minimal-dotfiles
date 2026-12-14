@@ -1,11 +1,13 @@
-# archlinux-minimal-dotfiles
+# archlinux-minimal-dotfiles (`~/.dotfiles`)
 
-Blueprint instalasi dan konfigurasi **Arch Linux minimal** untuk laptop **ASUS VivoBook X415KA**, menggunakan pendekatan **Minimal components, maximum usability** (prinsip 80/20).
+Blueprint instalasi dan repositori dotfiles **Arch Linux minimal** untuk laptop **ASUS VivoBook X415KA**, menggunakan pendekatan **Minimal components, maximum usability** (prinsip 80/20).
 
-Repositori ini berisi **daftar tugas (task list), spesifikasi paket minimal, dan panduan adaptasi konfigurasi** — bukan salinan mentah dotfiles — agar dapat dieksekusi secara bertahap oleh AI agent atau pengguna saat melakukan setup langsung di Arch Linux.
+Repo ini terletak di `~/.dotfiles` dan dikelola secara modular dengan **GNU Stow** + **Git submodules** serta skema warna **Catppuccin Mocha**.
 
 - **Referensi Desain Desktop:** [kurealnum/dotfiles](https://github.com/kurealnum/dotfiles) (diadaptasi dan disederhanakan; tidak dipakai mentah)
 - **Target Skema Boot:** Dual-Boot **Windows + Arch Linux** (UEFI)
+- **Tema Utama:** **Catppuccin Mocha**
+- **Instalasi Umum (Tanpa SSH):** Clone via HTTPS (`git clone --recursive https://github.com/osiic/archlinux-minimal-dotfiles.git ~/.dotfiles`) lalu jalankan `sync.sh` / `install.sh` (setup SSH tetap terpisah & opsional)
 
 ---
 
@@ -22,7 +24,7 @@ Repositori ini berisi **daftar tugas (task list), spesifikasi paket minimal, dan
 | **Audio** | Intel Jasper Lake HD Audio (`8086:4dc8`), Codec `ALC897` | Driver `snd_hda_intel` + `pipewire` |
 | **Touchpad** | `ASUE1301:00 04F3:3128 Touchpad` + `Asus WMI hotkeys` | Didukung kernel mainline + `libinput` |
 | **Suspend** | `s2idle [deep]` | Mode **S3 (`deep`)** aktif secara default |
-| **Storage** | Kingston NVMe 238.5 GiB (`nvme0n1`) | Dual-boot: Arch di `nvme0n1p4`, ESP `100M` di `nvme0n1p1` |
+| **Storage** | Kingston NVMe 238.5 GiB (`nvme0n1`) | Dual-boot aktual: `/` di `nvme0n1p6` (`80G`), ESP `/boot` di `nvme0n1p4` (`500M`), swap di `nvme0n1p7` (`7.2G`) + `zram` |
 
 ---
 
@@ -42,4 +44,4 @@ Repositori ini berisi **daftar tugas (task list), spesifikasi paket minimal, dan
 2. **[docs/01-hardware-and-partitioning.md](docs/01-hardware-and-partitioning.md)** — Layout partisi dual-boot & strategi ESP `100M`.
 3. **[docs/02-base-installation-tasks.md](docs/02-base-installation-tasks.md)** — Tahap 4 & 5: Base system, kernel, microcode, GRUB, jaringan, audio, power management.
 4. **[docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packages-tasks.md)** — Tahap 6: Paket Xorg + i3 minimal & pemetaan adaptasi dari `kurealnum/dotfiles`.
-5. **[docs/04-customization-and-optimization-tasks.md](docs/04-customization-and-optimization-tasks.md)** — Tahap 7–11: Tema Rose Pine, optimasi service/RAM, pengujian stabilitas.
+5. **[docs/04-customization-and-optimization-tasks.md](docs/04-customization-and-optimization-tasks.md)** — Tahap 7–11: Tema (Catppuccin Mocha / Rose Pine), sinkronisasi sub-repo dotfiles (`alacritty`, `starship`, `vim`/`nvim`, `i3`, `btop`), optimasi service/RAM, dan pengujian stabilitas.
