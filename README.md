@@ -56,3 +56,32 @@ cd ~/.dotfiles
 ./install.sh          # install paket + init submodules + backup + stow
 ./install.sh --sync-only  # hanya sync symlink tanpa install paket
 ```
+
+---
+
+## Keybind `i3` (`$mod` = tombol `Super / Windows`)
+
+Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
+
+| Shortcut | Aksi | Keterangan |
+| :--- | :--- | :--- |
+| `Super + Enter` | Buka terminal (`alacritty`) | — |
+| `Super + d` | Buka launcher (`dmenu`) | Ketik nama aplikasi lalu Enter |
+| `Super + Shift + q` | Tutup window yang aktif | Quit window |
+| `Super + Shift + x` | Kunci layar (`i3lock`) | Layar Catppuccin Mocha base |
+| `Super + h / j / k / l` | Pindah fokus kiri / bawah / atas / kanan | Bisa juga pakai tombol panah |
+| `Super + Shift + h / j / k / l` | Geser posisi window aktif | Bisa juga pakai `Shift` + panah |
+| `Super + Alt + h` | Split horizontal (kiri ↔ kanan) | Tentukan arah belah untuk window **berikutnya** |
+| `Super + Alt + v` | Split vertical (atas ↕ bawah) | Tentukan arah belah untuk window **berikutnya** |
+| `Super + e` | Toggle arah split | Membalik susunan window yang sudah ada (kiri-kanan ↔ atas-bawah) |
+| `Super + s` / `Super + w` | Layout `stacking` / `tabbed` | Mengubah container jadi bertumpuk / tab seperti browser |
+| `Super + f` | Toggle fullscreen | Layar penuh untuk window aktif |
+| `Super + Shift + Space` | Toggle floating / tiling | Drag floating window pakai `Super + Klik Kiri` |
+| `Super + Space` | Ganti fokus tiling ↔ floating | — |
+| `Super + a` | Fokus ke parent container | Berguna untuk atur layout/geser satu grup window |
+| `Super + r` lalu `h / j / k / l` | Mode resize ukuran window | Tekan `Enter` atau `Esc` untuk keluar mode |
+| `Super + 1..0` | Pindah ke workspace 1–10 | `0` = workspace 10 |
+| `Super + Shift + 1..0` | Pindahkan window ke workspace 1–10 | — |
+| `Super + Shift + c` | Reload konfigurasi `i3` | Muat ulang perubahan config ringan |
+| `Super + Shift + r` | Restart `i3` in-place | Terapkan seluruh perubahan config tanpa tutup aplikasi |
+| `Super + Shift + e` | Keluar dari sesi `i3` | Muncul prompt konfirmasi di atas layar |
