@@ -39,6 +39,7 @@ PACKAGES=(
     "i3"
     "i3blocks"
     "gtk"
+    "browser"
     "btop"
     "fastfetch"
 )

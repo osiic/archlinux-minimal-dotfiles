@@ -56,9 +56,9 @@ run_priv() {
 
 CORE_PACKAGES=(
     # Core & Stow
-    git stow base-devel
+    git stow base-devel xdg-utils
     # Display server & i3 minimal
-    xorg-server xorg-xinit xorg-xinput mesa brightnessctl
+    xorg-server xorg-xinit xorg-xinput mesa intel-media-driver brightnessctl
     i3-wm i3blocks i3lock dmenu clipmenu maim xclip dunst libnotify
     thunar gvfs gvfs-mtp thunar-volman tumbler bluetui pavucontrol
     # Terminal, shell, editor, monitors
@@ -68,6 +68,11 @@ CORE_PACKAGES=(
     networkmanager zram-generator power-profiles-daemon
     # Fonts
     ttf-jetbrains-mono-nerd noto-fonts noto-fonts-emoji
+)
+
+AUR_PACKAGES=(
+    microsoft-edge-stable-bin
+    antigravity-cli
 )
 
 install_core_packages() {
@@ -81,16 +86,33 @@ install_core_packages() {
     ok "Core packages installed."
 }
 
+ensure_paru() {
+    if command -v paru >/dev/null 2>&1; then
+        return 0
+    fi
+    if [ "$(id -u)" -eq 0 ]; then
+        warn "Running as root; skipping paru AUR bootstrap."
+        return 1
+    fi
+
+    log "Bootstrapping paru-bin from AUR..."
+    local tmp_dir
+    tmp_dir="$(mktemp -d /tmp/paru-bin.XXXXXX)"
+    trap 'rm -rf "$tmp_dir"' RETURN
+    git clone --depth 1 https://aur.archlinux.org/paru-bin.git "$tmp_dir/paru-bin"
+    (cd "$tmp_dir/paru-bin" && makepkg -si --noconfirm)
+}
+
 install_aur_packages() {
     if [ "$NO_AUR" = true ]; then
         return 0
     fi
 
-    if command -v paru >/dev/null 2>&1; then
-        log "Installing optional AUR browser (microsoft-edge-stable-bin)..."
-        paru -S --needed --noconfirm microsoft-edge-stable-bin || warn "Optional AUR install skipped/failed."
+    if ensure_paru; then
+        log "Installing AUR packages (${AUR_PACKAGES[*]})..."
+        paru -S --needed --noconfirm "${AUR_PACKAGES[@]}" || warn "Some AUR installs skipped/failed."
     else
-        warn "'paru' not found; skipping AUR packages (microsoft-edge-stable-bin)."
+        warn "Skipping AUR packages (${AUR_PACKAGES[*]})."
     fi
 }
 
@@ -130,6 +152,8 @@ backup_existing_configs() {
         "$HOME/.config/dunst/dunstrc"
         "$HOME/.config/gtk-3.0"
         "$HOME/.config/gtk-4.0"
+        "$HOME/.config/microsoft-edge-stable-flags.conf"
+        "$HOME/.config/mimeapps.list"
         "$HOME/.config/btop"
         "$HOME/.config/fastfetch"
     )
@@ -166,6 +190,9 @@ enable_services() {
     done
     if command -v gsettings >/dev/null 2>&1; then
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' >/dev/null 2>&1 || true
+    fi
+    if command -v xdg-settings >/dev/null 2>&1 && command -v microsoft-edge-stable >/dev/null 2>&1; then
+        xdg-settings set default-web-browser microsoft-edge.desktop >/dev/null 2>&1 || true
     fi
     ok "Services checked."
 }

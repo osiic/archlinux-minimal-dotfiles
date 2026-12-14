@@ -24,7 +24,9 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | Paket | Fungsi | Status & Catatan |
 | :--- | :--- | :--- |
 | `alacritty` | Terminal emulator (GPU-accelerated) | **[Sudah]** Terpasang + ada sub-repo `osiic/alacritty` |
-| `microsoft-edge-stable-bin` | Web browser utama (AUR via `paru`) | **[Sudah]** Terpasang (menggantikan `firefox`) |
+| `microsoft-edge-stable-bin` | Web browser utama (AUR via `paru`) | **[Sudah]** Terpasang + flags VA-API/dark & `mimeapps.list` |
+| `antigravity-cli` | AI coding CLI companion (`agy`, AUR via `paru`) | **[Sudah]** Terpasang + otomatis di `install.sh` |
+| `xdg-utils` | `xdg-open` & `xdg-settings` untuk default browser | **[Belum]** Masuk `CORE_PACKAGES` di `install.sh` |
 | `vim` | Text editor terminal utama | **[Sudah]** Terpasang + sub-repo `osiic/vim` |
 | `neovim` (`nvim`) | Text editor modern | **[Belum]** Rencana di-config & di-sync ke dotfiles |
 | `btop` | System resource monitor | **[Sudah]** Terpasang + tema Catppuccin Mocha via Stow |

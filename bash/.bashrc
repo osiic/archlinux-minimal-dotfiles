@@ -25,6 +25,11 @@ else
 fi
 export VISUAL="$EDITOR"
 
+# Default browser
+if command -v microsoft-edge-stable >/dev/null 2>&1; then
+    export BROWSER="microsoft-edge-stable"
+fi
+
 # Aliases
 alias ls='ls --color=auto'
 alias ll='ls -lah --color=auto'

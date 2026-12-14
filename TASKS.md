@@ -45,7 +45,7 @@ Detail teknis: [docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packa
 - [ ] Install komponen desktop pelengkap yang masih belum terpasang:
   - [x] Status bar interaktif: `i3blocks` sudah terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam]`).
   - [x] Utilitas status bar, screenshot, & clipboard terpasang: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `maim`, `xclip`, `clipmenu`.
-  - [ ] Paket pelengkap lain: `feh`, `intel-media-driver`.
+  - [ ] Paket pelengkap lain: `xdg-utils`, `intel-media-driver`, `feh`.
 - [x] Install aplikasi yang sudah dipakai saat ini: `alacritty`, `microsoft-edge-stable-bin` (pengganti `firefox`), `vim`, `btop`, `starship`, `tmux`, `paru`.
 - [ ] Install `neovim` *(jika tetap ingin menggunakan `nvim` selain `vim`)*.
 - [x] Install font: `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`.
@@ -74,7 +74,8 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [x] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*` + `modprobe/etc/modprobe.d/asus_wmi.conf`), suara (`wpctl`), dan status bar interaktif (`i3blocks` Catppuccin Mocha dengan aksi klik untuk `btop`, `bluetui`, `nmtui`, `pavucontrol`, `thunar`, `cal`+`dunst`, `power-profiles-daemon`).
   - [x] Screenshot (`maim` + `xclip` + `Alt+Shift+s` / `Print`), clipboard (`clipmenu` + `clippicker` gambar/teks di `Super+v`), & notifikasi (`dunst` tema **Catppuccin Mocha**).
   - [x] File manager (`thunar`) + tema GTK3/GTK4 **Catppuccin Mocha** (`gtk-3.0`, `gtk-4.0`) sudah disiapkan & di-stow.
-  - [ ] Automount USB/HP di `thunar` (`gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`) & config aman untuk Microsoft Edge / Antigravity.
+  - [x] Microsoft Edge (`microsoft-edge-stable-flags.conf`, `mimeapps.list` default browser, `$BROWSER`) + `antigravity-cli` sudah dimasukkan langsung ke `install.sh` (dengan auto-bootstrap `paru-bin`).
+  - [ ] Automount USB/HP di `thunar` (`gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`) & `xdg-utils` + `intel-media-driver` (jika belum diinstall di mesin ini).
 - [x] **Langkah 5 — Editor & Monitor (`vim`, `btop`, `fastfetch`):**
   - [x] `vim` (`~/.vimrc`) sudah terpasang & tersinkron via submodule `osiic/vim`.
   - [x] Konfigurasi `btop` (tema **Catppuccin Mocha** + `vim_keys = true`) & `fastfetch` (layout ringkas **Catppuccin Mocha**), lalu sync via `sync.sh`.
