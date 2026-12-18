@@ -1,13 +1,10 @@
 # i3blocks configuration - Catppuccin Mocha
-# Urutan: [arch, suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam]
+# Urutan: [suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam, arch]
 
 command=$HOME/.config/i3blocks/scripts/$BLOCK_NAME
 separator=true
 separator_block_width=14
 markup=none
-
-[launcher]
-interval=once
 
 [cpu_temp]
 interval=5
@@ -41,3 +38,6 @@ interval=5
 
 [clock]
 interval=10
+
+[launcher]
+interval=once
