@@ -84,7 +84,7 @@ bindsym $mod+Shift+q kill
 bindsym $mod+Shift+x exec --no-startup-id i3lock -c 1e1e2e
 
 # Start dmenu (Catppuccin Mocha)
-bindsym $mod+d exec --no-startup-id dmenu_run -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'Sans:size=10'
+bindsym $mod+space exec --no-startup-id dmenu_run -nb '#1e1e2e' -nf '#cdd6f4' -sb '#cba6f7' -sf '#1e1e2e' -fn 'Sans:size=10'
 
 # Clipboard history (clipmenud persisten di ~/.cache/clipmenu max 5000 + Super+v picker)
 exec_always --no-startup-id sh -c 'mkdir -p "$HOME/.cache/clipmenu"; pgrep -f "/usr/bin/[c]lipmenud" >/dev/null || CM_DIR="$HOME/.cache/clipmenu" CM_MAX_CLIPS=5000 clipmenud >/dev/null 2>&1 &'
@@ -130,7 +130,7 @@ bindsym $mod+Control+e layout toggle split
 
 # Toggle tiling / floating
 bindsym $mod+Shift+space floating toggle
-bindsym $mod+space focus mode_toggle
+bindsym $mod+Control+space focus mode_toggle
 
 # Focus parent container
 bindsym $mod+a focus parent

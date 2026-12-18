@@ -80,7 +80,7 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 | `Super + Enter` / `Super + t` | Buka terminal (`alacritty`) | — |
 | `Super + b` | Buka browser (`microsoft-edge-stable`) | Default browser |
 | `Super + e` | Buka file manager (`thunar`) | Floating & terpusat |
-| `Super + d` | Buka launcher (`dmenu`) | Ketik nama aplikasi lalu Enter |
+| `Super + Space` | Buka launcher (`dmenu`) | Ketik nama aplikasi lalu Enter *(gantikan `Super + d`)* |
 | `Super + v` | Buka riwayat clipboard (`dmenu`) | Simpan riwayat teks **&** gambar (`screenshot:` / `image:`) |
 | `Alt + Shift + s` | Menu screenshot (`maim` + `dmenu`) | Pilih Area/Layar Penuh → Clipboard saja atau File + Clipboard |
 | `Print` | Screenshot layar penuh (`maim`) | Otomatis masuk clipboard & `~/Pictures/Screenshots/` |
@@ -94,7 +94,7 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 | `Super + Ctrl + s` / `w` | Layout `stacking` / `tabbed` | Mengubah container jadi bertumpuk / tab seperti browser |
 | `Super + f` | Toggle fullscreen | Layar penuh untuk window aktif |
 | `Super + Shift + Space` | Toggle floating / tiling | Drag floating window pakai `Super + Klik Kiri` |
-| `Super + Space` | Ganti fokus tiling ↔ floating | — |
+| `Super + Ctrl + Space` | Ganti fokus tiling ↔ floating | *(pindahan dari `Super + Space`)* |
 | `Super + a` | Fokus ke parent container | Berguna untuk atur layout/geser satu grup window |
 | `Super + r` lalu `h / j / k / l` | Mode resize ukuran window | Tekan `Enter` atau `Esc` untuk keluar mode |
 | `Super + 1..0` | Pindah ke workspace 1–10 | `0` = workspace 10 |
