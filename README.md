@@ -77,7 +77,7 @@ Navigasi disesuaikan ke gaya Vim (`h/j/k/l`).
 
 | Shortcut | Aksi | Keterangan |
 | :--- | :--- | :--- |
-| `Super + Enter` | Buka terminal (`alacritty`) | — |
+| `Super + Enter` / `Super + t` | Buka terminal (`alacritty`) | — |
 | `Super + b` | Buka browser (`microsoft-edge-stable`) | Default browser |
 | `Super + e` | Buka file manager (`thunar`) | Floating & terpusat |
 | `Super + d` | Buka launcher (`dmenu`) | Ketik nama aplikasi lalu Enter |

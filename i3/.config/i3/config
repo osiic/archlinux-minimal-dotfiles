@@ -73,6 +73,7 @@ tiling_drag modifier titlebar
 
 # Start a terminal, browser, & file manager
 bindsym $mod+Return exec alacritty
+bindsym $mod+t exec alacritty
 bindsym $mod+b exec --no-startup-id microsoft-edge-stable
 bindsym $mod+e exec --no-startup-id thunar
 
