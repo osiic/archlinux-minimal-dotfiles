@@ -28,10 +28,10 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 | `antigravity-cli` | AI coding CLI companion (`agy`, AUR via `paru`) | **[Sudah]** Terpasang + otomatis di `install.sh` |
 | `xdg-utils` | `xdg-open` & `xdg-settings` untuk default browser | **[Sudah]** Terpasang (`microsoft-edge.desktop`) |
 | `vim` | Text editor terminal utama | **[Sudah]** Terpasang + sub-repo `osiic/vim` |
-| `neovim` (`nvim`) | Text editor modern | **[Belum]** Rencana di-config & di-sync ke dotfiles |
+| `neovim` (`nvim`) | Text editor modern | **[Belum]** Opsional (editor utama saat ini `vim`) |
 | `btop` | System resource monitor | **[Sudah]** Terpasang + tema Catppuccin Mocha via Stow |
 | `fastfetch` | System info ringkas di terminal | **[Sudah]** Terpasang + config Catppuccin Mocha via Stow |
-| `starship` | Shell prompt cepat & modular | **[Sudah]** Terpasang + ada sub-repo `osiic/starship` (belum aktif di `.bashrc`) |
+| `starship` | Shell prompt cepat & modular | **[Sudah]** Terpasang + sub-repo `osiic/starship` (aktif di `.bashrc`) |
 | `dmenu` | Application launcher ringan | **[Sudah]** Dipilih sebagai launcher utama (menggantikan `rofi`) |
 | `clipmenu` | Riwayat clipboard berbasis `dmenu` (`Super+v`) | **[Sudah]** Terpasang (~14 KiB, pakai `clipnotify`) |
 | `dunst` | Notification daemon ringan | **[Sudah]** Terpasang + sub-repo `osiic/dunst` (Catppuccin Mocha) |
@@ -46,7 +46,7 @@ Daftar paket di bawah ini dipilih secara ketat berdasarkan prinsip **Minimal com
 ### C. Font & Tema
 | Paket | Fungsi | Status & Catatan |
 | :--- | :--- | :--- |
-| `ttf-jetbrains-mono-nerd` | Font utama terminal, bar, & UI | **[Sudah]** Terpasang |
+| `ttf-jetbrains-mono-nerd` | Font terminal (`alacritty`) & ikon `i3bar` (`i3blocks`) | **[Sudah]** Terpasang (UI lain pakai default `Sans`) |
 | `noto-fonts` (+ `cjk` / `emoji`) | Fallback font web (Edge / Google Docs) | **[Sudah]** Terpasang |
 
 > **Display Manager (Opsional):**

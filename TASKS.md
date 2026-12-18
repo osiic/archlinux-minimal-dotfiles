@@ -43,7 +43,7 @@ Detail teknis: [docs/03-desktop-and-packages-tasks.md](docs/03-desktop-and-packa
 
 - [x] Install display server & window manager inti: `xorg-server`, `xorg-xinit`, `xorg-xinput`, `i3-wm`, `i3lock`, `i3blocks`, `dmenu`, `mesa`.
 - [x] Install komponen desktop pelengkap:
-  - [x] Status bar interaktif: `i3blocks` terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam]`).
+  - [x] Status bar interaktif: `i3blocks` terpasang & dikonfigurasi (`[suhu, cpu, ram, rom, kecerahan, volume, bluetooth, baterai, wifi, jam, arch]`).
   - [x] Utilitas status bar, screenshot, clipboard, & automount terpasang: `bluetui`, `pavucontrol`, `dunst`, `libnotify`, `thunar`, `gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`, `maim`, `xclip`, `clipmenu`, `brightnessctl`, `xdg-utils`, `intel-media-driver`.
   - [ ] Paket opsional: `feh` (wallpaper setter, jika nanti dibutuhkan), `neovim` (opsional jika ingin `nvim` selain `vim`).
 - [x] Install aplikasi utama: `alacritty`, `microsoft-edge-stable-bin`, `antigravity-cli` (`agy`), `vim`, `btop`, `fastfetch`, `starship`, `paru`.
@@ -68,10 +68,10 @@ Detail teknis: [docs/04-customization-and-optimization-tasks.md](docs/04-customi
   - [x] Buat Stow package `bash` (`.bashrc` mengaktifkan `eval "$(starship init bash)"`, `.bash_profile`) dan `xinit` (`.xinitrc` menjalankan `exec i3`), lalu sync via `sync.sh`.
   - [x] Rapikan `~/.bashrc` (aktifkan `eval "$(starship init bash)"`), `~/.xinitrc`, dan biarkan konfigurasi Git user diatur terpisah oleh masing-masing pengguna.
 - [x] **Langkah 4 — Desktop Core (`i3`, input, kecerahan, suara, screenshot, notifikasi, file manager, browser):**
-  - [x] Pindahkan & adaptasi `~/.config/i3/config` ke `~/.dotfiles/i3/` (tema **Catppuccin Mocha**, `dmenu` Catppuccin Mocha, `wpctl` audio, tanpa `rofi`) dan sync via `stow`.
+  - [x] Pindahkan & adaptasi `~/.config/i3/config` ke `~/.dotfiles/i3/` (tema **Catppuccin Mocha**, `Super+Enter`/`Super+t` terminal, `Super+b` Edge, `Super+e` Thunar, `Super+Space` `dmenu`, `Super+Ctrl+Space` `focus mode_toggle`, `Super+Ctrl+h/v/s/w/e`, `wpctl` audio, font `Sans` di luar terminal/`i3bar`) dan sync via `stow`.
   - [x] Touchpad & keyboard: `/etc/X11/xorg.conf.d/30-touchpad.conf` terpasang, `00-keyboard.conf` (`us`, `terminate:ctrl_alt_bksp`) terverifikasi, dan fallback `xinput` di `i3/config` dihapus.
-  - [x] Kecerahan (`brightnessctl` + keybind `XF86MonBrightness*` + `/etc/modprobe.d/asus_wmi.conf`), suara (`wpctl`), dan status bar interaktif (`i3blocks` Catppuccin Mocha dengan aksi klik untuk `btop`, `bluetui`, `nmtui`, `pavucontrol`, `thunar`, `cal`+`dunst`, `power-profiles-daemon`).
-  - [x] Screenshot (`maim` + `xclip` + `Alt+Shift+s` / `Print`), clipboard (`clipmenu` + `clippicker` gambar/teks di `Super+v`), & notifikasi (`dunst` tema **Catppuccin Mocha**).
+  - [x] Kecerahan (`brightnessctl -c backlight` + keybind `XF86MonBrightness*` + `/etc/modprobe.d/asus_wmi.conf`), suara (`wpctl`), dan status bar interaktif (`i3blocks` Catppuccin Mocha dengan aksi klik/toggle untuk `btop`, `bluetui`, `nmtui`, `pavucontrol`, `thunar`, `cal`+`dunst`, `power-profiles-daemon`, dan tombol `󰣇` `dmenu` di pojok kanan).
+  - [x] Screenshot (`maim` + `xclip` + `Alt+Shift+s` / `Print`), clipboard persisten (`clipmenud` `~/.cache/clipmenu` 5.000 teks + `~/.cache/clip-images` 500 gambar di `Super+v`), & notifikasi (`dunst` tema **Catppuccin Mocha**, font `Sans 10`).
   - [x] File manager (`thunar` + `gvfs`, `gvfs-mtp`, `thunar-volman`, `tumbler`) + tema GTK3/GTK4 **Catppuccin Mocha** (`gtk-3.0`, `gtk-4.0`) terpasang & di-stow.
   - [x] Microsoft Edge (`microsoft-edge-stable-flags.conf`, `mimeapps.list` default browser, `$BROWSER`, `xdg-settings`) + `antigravity-cli` (`agy`) + `intel-media-driver` terpasang & masuk `install.sh`.
 - [x] **Langkah 5 — Editor & Monitor (`vim`, `btop`, `fastfetch`):**

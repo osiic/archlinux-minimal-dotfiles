@@ -22,12 +22,13 @@ Hal-hal yang wajib disesuaikan dari referensi `kurealnum/dotfiles`:
    - `XF86AudioLowerVolume`: `wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-`
    - `XF86AudioMute`: `wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle`
    - `XF86AudioMicMute`: `wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle`
-5. Pertahankan `XF86MonBrightnessUp` & `XF86MonBrightnessDown` dengan `brightnessctl`.
+5. Pertahankan `XF86MonBrightnessUp` & `XF86MonBrightnessDown` dengan `brightnessctl -c backlight`.
 6. Terapkan palet warna **Catppuccin Mocha** pada border window `i3` dan `bar {}`.
 7. Hapus `xinput set-prop 10 304 1` hardcoded setelah `/etc/X11/xorg.conf.d/30-touchpad.conf` aktif.
+8. Keybind utama disesuaikan: `Super+Enter`/`Super+t` (terminal), `Super+b` (Edge), `Super+e` (Thunar), `Super+Space` (`dmenu`), `Super+Ctrl+Space` (`focus mode_toggle`), `Super+Ctrl+h/v/s/w/e` (split/layout), `Super+v` (clipboard persisten 5.000 teks / 500 gambar), `Alt+Shift+s` (menu screenshot).
 
-### C. Skema Warna Utama: Catppuccin Mocha
-Seluruh komponen (`i3`, `i3status`/`i3blocks`, `dmenu`, `alacritty`, `starship`, `dunst`, `btop`, `vim`/`nvim`) diseragamkan memakai **Catppuccin Mocha**:
+### C. Skema Warna & Font: Catppuccin Mocha
+Seluruh komponen (`i3`, `i3blocks`, `dmenu`, `alacritty`, `starship`, `dunst`, `gtk`, `btop`, `fastfetch`, `vim`) diseragamkan memakai **Catppuccin Mocha**. **`JetBrainsMono Nerd Font`** hanya digunakan pada terminal (`alacritty`) dan `bar {}` (`i3blocks`), sedangkan titlebar `i3`, `dmenu`, `dunst`, GTK/Thunar, dan browser memakai default **`Sans` / `Adwaita Sans`**:
 - **Base / Mantle / Crust:** `#1e1e2e` / `#181825` / `#11111b`
 - **Surface0 / Surface1 / Overlay0:** `#313244` / `#45475a` / `#6c7086`
 - **Text / Subtext0:** `#cdd6f4` / `#a6adc8`
